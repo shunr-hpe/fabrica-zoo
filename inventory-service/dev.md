@@ -1,74 +1,30 @@
-# inventory-service — build with `fabrica add resources`
+# inventory-service generation
 
-These steps create a Fabrica service under
-`fabrica-zoo/inventory-service/inventory-service/` from the hand-written spec
-structs in [`structs/`](structs), using `fabrica add resources`.
-
-Run them on Linux (bash). Paths assume you start in the repository root that
-contains both `fabrica/` and `fabrica-zoo/`.
-
-## Steps
+The Makefile generates and builds a service from the resource definitions in
+[`structs/`](structs). Run it from this directory on Linux:
 
 ```bash
-# 0. Fabrica (and the generated service's codegen) require the Go 1.26.10
-#    toolchain. This makes `go` auto-fetch it. Skip if your `go` is already
-#    1.26.10 or newer.
-export GOTOOLCHAIN=go1.26.10
-
-# 1. Build the fabrica binary and put it on PATH.
-cd fabrica
-make clean build
-export PATH=$(pwd)/bin:$PATH
-cd ..
-
-# 2. Initialize the project under fabrica-zoo/inventory-service/.
-cd fabrica-zoo/inventory-service
-fabrica init inventory-service \
-  --module github.com/openchami/inventory-service \
-  --group inventory-service.openchami.org \
-  --storage-type ent \
-  --db sqlite
-
-# 3. Point the project at the local fabrica checkout.
-cd inventory-service
-printf '\nreplace github.com/openchami/fabrica => ../../../fabrica\n' >> go.mod
-
-# 4. Add all resources from the struct files (one <Name>Spec per .go file).
-#    ../structs is fabrica-zoo/inventory-service/structs.
-fabrica add resources ../structs
-
-# 5. Generate code, resolve dependencies, and build.
-fabrica generate
-go mod tidy
-go build ./...
+make                    # SQLite: inventory-service/inventory-service/
+make generate-postgres  # PostgreSQL: fabrica-zoo/inventory-service-postgres/
 ```
 
-## Plain command list
+`make generate BACKEND=postgres` also selects PostgreSQL. The default backend is
+SQLite; `make generate-sqlite` selects it explicitly. Generation fails if its
+output directory already exists, so remove or move that directory first when
+you want to regenerate it.
+
+By default, `fabrica` is found on `PATH`. To use a local Fabrica checkout instead,
+set `FABRICA_SRC` to its path. The Makefile requires
+`$FABRICA_SRC/bin/fabrica`, adds a Go module replacement for that checkout, and
+sets the generated module's Go version to the checkout's version:
 
 ```bash
-export GOTOOLCHAIN=go1.26.10
-cd fabrica
-make clean build
-export PATH=$(pwd)/bin:$PATH
-cd ..
-cd fabrica-zoo/inventory-service
-fabrica init inventory-service --module github.com/openchami/inventory-service --group inventory-service.openchami.org --storage-type ent --db sqlite
-cd inventory-service
-printf '\nreplace github.com/openchami/fabrica => ../../../fabrica\n' >> go.mod
-fabrica add resources ../structs
-fabrica generate
-go mod tidy
-go build ./...
+make FABRICA_SRC=/path/to/fabrica
+make generate-postgres FABRICA_SRC=/path/to/fabrica
 ```
 
-## Notes
-
-- `fabrica add resources` must run from **inside** the project directory (it
-  looks for `.fabrica.yaml` in the current directory). `../structs` resolves to
-  `fabrica-zoo/inventory-service/structs`.
-- The `replace ... => ../../../fabrica` line matches the existing
-  `inventory-service-sqlite` variant and is only needed when building against the
-  local fabrica checkout. Drop it to use a released fabrica.
-- `GOTOOLCHAIN=go1.26.10` is required because the scaffolded `go.mod` declares
-  `go 1.21`, so `GOTOOLCHAIN=auto` would not pull the 1.26.10 that the fabrica
-  module requires.
+Go must be installed, and SQLite builds require a C compiler. The generated
+project requires Go 1.26.10 or newer. When using Fabrica from `PATH`, set
+`GOTOOLCHAIN=go1.26.10` (or a newer version) if the installed Go is older:
+the scaffold's initial Go version may not trigger an automatic upgrade during
+generation.
