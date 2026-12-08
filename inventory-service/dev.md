@@ -3,6 +3,9 @@
 The Makefile generates and builds a service from the resource definitions in
 [`structs/`](structs). Run it from this directory on Linux:
 
+`ServiceEndpoint` uses a dedicated table with a composite unique index on
+`RedfishType` and `RfEndpointID`; both fields are required.
+
 ```bash
 make                    # SQLite: inventory-service/inventory-service/
 make generate-postgres  # PostgreSQL: fabrica-zoo/inventory-service-postgres/
