@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-.DEFAULT_GOAL := generate
+.DEFAULT_GOAL := help
 
 GO ?= go
 BACKEND ?= sqlite
@@ -27,6 +27,19 @@ endif
 
 # Native Windows Go and Fabrica binaries need native paths under Cygwin.
 hostpath = $(shell cygpath -m '$(1)' 2>/dev/null || printf '%s' '$(1)')
+
+.PHONY: help
+help:
+	@printf '%s\n' \
+		'Usage: make <target> [BACKEND=sqlite|postgres] [FABRICA_SRC=/path/to/fabrica]' \
+		'' \
+		'Targets:' \
+		'  help               Show this usage' \
+		'  generate           Generate the selected backend (default: sqlite)' \
+		'  generate-sqlite    Generate inventory-service/inventory-service/' \
+		'  generate-postgres  Generate fabrica-zoo/inventory-service-postgres/' \
+		'' \
+		'Fabrica is found on PATH unless FABRICA_SRC is set.'
 
 .PHONY: generate generate-sqlite generate-postgres
 generate: generate-$(BACKEND)

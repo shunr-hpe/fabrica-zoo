@@ -7,7 +7,8 @@ The Makefile generates and builds a service from the resource definitions in
 `RedfishType` and `RfEndpointID`; both fields are required.
 
 ```bash
-make                    # SQLite: inventory-service/inventory-service/
+make                    # Show usage
+make generate           # SQLite: inventory-service/inventory-service/
 make generate-postgres  # PostgreSQL: fabrica-zoo/inventory-service-postgres/
 ```
 
@@ -22,7 +23,7 @@ set `FABRICA_SRC` to its path. The Makefile requires
 sets the generated module's Go version to the checkout's version:
 
 ```bash
-make FABRICA_SRC=/path/to/fabrica
+make generate FABRICA_SRC=/path/to/fabrica
 make generate-postgres FABRICA_SRC=/path/to/fabrica
 ```
 
