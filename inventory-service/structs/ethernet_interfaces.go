@@ -1,5 +1,6 @@
 package smd_structs
 
+// +fabrica:storage=dedicated
 type EthernetInterfaceSpec struct {
 	// Description            string              `json:"Description" yaml:"Description"`
 

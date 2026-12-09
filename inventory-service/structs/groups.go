@@ -1,5 +1,6 @@
 package smd_structs
 
+// +fabrica:storage=dedicated
 type GroupSpec struct {
 	// Description    string   `json:"description" yaml:"description"`
 

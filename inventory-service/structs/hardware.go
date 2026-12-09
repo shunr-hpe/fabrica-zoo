@@ -6,6 +6,7 @@ import (
 )
 
 // HardwareSpec defines the desired state of Hardware
+// +fabrica:storage=dedicated
 type HardwareSpec struct {
 	// ID is the hardware xname and serves as the resource identifier.
 	//

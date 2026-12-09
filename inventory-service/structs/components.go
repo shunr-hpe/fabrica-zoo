@@ -2,6 +2,7 @@ package smd_structs
 
 import "encoding/json"
 
+// +fabrica:storage=dedicated
 type ComponentSpec struct {
 	// ID is the component xname and serves as the resource identifier.
 	//
