@@ -46,13 +46,13 @@ type HardwareSpec struct {
 	HMSNodeBMCLocationInfo                  *ManagerLocationInfoRF         `json:"NodeBMCLocationInfo,omitempty" yaml:"NodeBMCLocationInfo,omitempty"`
 	HMSRouterBMCLocationInfo                *ManagerLocationInfoRF         `json:"RouterBMCLocationInfo,omitempty" yaml:"RouterBMCLocationInfo,omitempty"`
 	HMSNodeAccelRiserLocationInfo           *NodeAccelRiserLocationInfoRF  `json:"NodeAccelRiserLocationInfo,omitempty" yaml:"NodeAccelRiserLocationInfo,omitempty"`
-	// TODO: Remaining types in hmsTypeArrays
+	// TODO: Remaining types in HMSTypeArrays
 
 	// If status != empty, up to one of following, matching above *Info.
 	PopulatedFRU *HWInvByFRU `json:"PopulatedFRU,omitempty" yaml:"PopulatedFRU,omitempty"`
 
 	// These are for nested references for subcomponents.
-	hmsTypeArrays
+	HMSTypeArrays
 }
 
 type HWInvByFRU struct {
@@ -372,11 +372,11 @@ type MemoryFRUInfoRF struct {
 	SerialNumber      string      `json:"SerialNumber" yaml:"SerialNumber"`
 }
 
-// This is an embedded structure for HW inventory.  There should be one
-// array for every hms type tracked in the inventory.  This structure
+// HMSTypeArrays is an embedded structure for HW inventory. There should be one
+// array for every hms type tracked in the inventory. This structure
 // is also reused to allow individual HWInvByLoc structures to represent
 // child components for nested inventory structures.
-type hmsTypeArrays struct {
+type HMSTypeArrays struct {
 	Nodes          *[]*HardwareSpec `json:"Nodes,omitempty" yaml:"Nodes,omitempty"`
 	Cabinets       *[]*HardwareSpec `json:"Cabinets,omitempty" yaml:"Cabinets,omitempty"`
 	Chassis        *[]*HardwareSpec `json:"Chassis,omitempty" yaml:"Chassis,omitempty"`
