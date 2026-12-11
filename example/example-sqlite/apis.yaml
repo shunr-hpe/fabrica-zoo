@@ -1,8 +1,0 @@
-groups:
-    - name: example.openchami.org
-      storageVersion: v1
-      versions:
-        - v1
-      resources:
-        - Node
-        - User
