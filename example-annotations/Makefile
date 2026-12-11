@@ -5,15 +5,14 @@
 .DEFAULT_GOAL := help
 
 GO ?= go
-BACKEND ?= sqlite
 export GOTOOLCHAIN ?= auto
 
 SERVICE_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 SERVICE := example-annotations
 MODULE := github.com/openchami/example-annotations
 GROUP := example-annotations.openchami.org
-OUTPUT_sqlite := $(SERVICE_DIR)/$(SERVICE)-sqlite
-OUTPUT_postgres := $(SERVICE_DIR)/$(SERVICE)-postgres
+OUTPUT_sqlite := $(SERVICE_DIR)/build/$(SERVICE)-sqlite
+OUTPUT_postgres := $(SERVICE_DIR)/build/$(SERVICE)-postgres
 
 ifneq ($(origin FABRICA_SRC),undefined)
 ifeq ($(strip $(FABRICA_SRC)),)
@@ -31,22 +30,23 @@ hostpath = $(shell cygpath -m '$(1)' 2>/dev/null || printf '%s' '$(1)')
 .PHONY: help
 help:
 	@printf '%s\n' \
-		'Usage: make <target> [BACKEND=sqlite|postgres] [FABRICA_SRC=/path/to/fabrica]' \
+		'Usage: make <target> [FABRICA_SRC=/path/to/fabrica]' \
 		'' \
 		'Targets:' \
 		'  help               Show this usage' \
 		'  build              Generate, check annotations, and build both backends' \
-		'  generate           Generate and build the selected backend (default: sqlite)' \
-		'  generate-sqlite    Build example-annotations-sqlite/' \
-		'  generate-postgres  Build example-annotations-postgres/' \
+		'  generate           Generate and build both backends under build/' \
+		'  generate-sqlite    Build build/example-annotations-sqlite/' \
+		'  generate-postgres  Build build/example-annotations-postgres/' \
 		'  test               Recheck annotations in both generated services' \
+		'  clean              Remove build/' \
 		'' \
 		'Fabrica is found on PATH unless FABRICA_SRC is set.' \
 		'Generation refuses to overwrite an existing output directory.'
 
-.PHONY: build generate generate-sqlite generate-postgres test
-build: generate-sqlite generate-postgres
-generate: generate-$(BACKEND)
+.PHONY: build generate generate-sqlite generate-postgres test clean
+build: generate
+generate: generate-sqlite generate-postgres
 
 define generate_backend
 generate-$(1):
@@ -60,7 +60,8 @@ generate-$(1):
 		if [ -e '$(OUTPUT_$(1))' ] || [ -L '$(OUTPUT_$(1))' ]; then \
 			echo 'Output already exists: $(OUTPUT_$(1))' >&2; exit 1; \
 		fi; \
-		tmp=$$$$(mktemp -d '$(SERVICE_DIR)/.example-annotations-$(1).XXXXXX'); \
+		mkdir -p '$(SERVICE_DIR)/build'; \
+		tmp=$$$$(mktemp -d '$(SERVICE_DIR)/build/.example-annotations-$(1).XXXXXX'); \
 		trap 'rm -rf "$$$$tmp"' EXIT HUP INT TERM; \
 		'$(FABRICA)' init '$(SERVICE)' --module '$(MODULE)' --group '$(GROUP)' \
 			--storage-version v1 --storage-type ent --db '$(1)' \
@@ -88,8 +89,11 @@ $(eval $(call generate_backend,postgres))
 test:
 	@set -eu; \
 		for backend in sqlite postgres; do \
-			output='$(SERVICE_DIR)/$(SERVICE)-'$$backend; \
+			output='$(SERVICE_DIR)/build/$(SERVICE)-'$$backend; \
 			test -d "$$output" || { echo "Generate the $$backend service first" >&2; exit 1; }; \
 			cp '$(SERVICE_DIR)/tests/annotations_test.go' "$$output/internal/storage/ent/schema/annotations_test.go"; \
 			(cd "$$output" && $(GO) test ./internal/storage/ent/schema -count=1); \
 		done
+
+clean:
+	rm -rf -- '$(SERVICE_DIR)/build'

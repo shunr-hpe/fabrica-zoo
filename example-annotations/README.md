@@ -15,29 +15,31 @@ PostgreSQL using `fabrica init`, `fabrica add resources ./structs`, and
 With Fabrica on PATH:
 
 ```sh
-make build
+make generate
 ```
 
 Or build and use the local checkout:
 
 ```sh
 (cd ../../fabrica && go build -o bin/fabrica ./cmd/fabrica)
-make build FABRICA_SRC=../../fabrica
+make generate FABRICA_SRC=../../fabrica
 ```
 
 Outputs:
 
-- `example-annotations-sqlite/`
-- `example-annotations-postgres/`
+- `build/example-annotations-sqlite/`
+- `build/example-annotations-postgres/`
 
 Each output is a complete generated Go project with a server executable at
 `bin/server`.
 Both use module `github.com/openchami/example-annotations` and API group
 `example-annotations.openchami.org/v1`.
 
-`make generate` builds SQLite by default; `BACKEND=postgres` selects PostgreSQL.
-The explicit targets are `make generate-sqlite` and `make generate-postgres`.
-Generation refuses to overwrite an existing output directory.
+`make generate` builds both backends; `make build` is an alias.
+Explicit single-backend targets are `make generate-sqlite` and
+`make generate-postgres`. Generation refuses to overwrite an existing output
+directory. Run `make clean` to remove the ignored `build/` directory before
+regenerating. Previously checked-in outputs outside `build/` are left untouched.
 
 With `FABRICA_SRC` set, the generated modules use a local Go module replacement
 and the checkout's Go version. Without it, Fabrica is resolved from PATH.

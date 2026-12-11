@@ -18,28 +18,30 @@ and `fabrica generate` flow.
 With Fabrica on PATH:
 
 ```sh
-make build
+make generate
 ```
 
 Or build and use the local checkout:
 
 ```sh
 (cd ../../fabrica && go build -o bin/fabrica ./cmd/fabrica)
-make build FABRICA_SRC=../../fabrica
+make generate FABRICA_SRC=../../fabrica
 ```
 
 Outputs:
 
-- `example-sqlite/`
-- `example-postgres/`
+- `build/example-sqlite/`
+- `build/example-postgres/`
 
 Each is a complete generated Go project with a server executable at `bin/server`.
 Both use module `github.com/openchami/example` and API group
 `example.openchami.org/v1`.
 
-`make generate` selects SQLite by default; `BACKEND=postgres` selects PostgreSQL.
-Explicit targets are `make generate-sqlite` and `make generate-postgres`.
-Generation refuses to overwrite an existing output directory.
+`make generate` builds both backends; `make build` is an alias.
+Explicit single-backend targets are `make generate-sqlite` and
+`make generate-postgres`. Generation refuses to overwrite an existing output
+directory. Run `make clean` to remove the ignored `build/` directory before
+regenerating. Previously checked-in outputs outside `build/` are left untouched.
 
 With `FABRICA_SRC` set, generated modules use a local Go module replacement and
 the checkout's Go version. Without it, Fabrica is resolved from PATH.
