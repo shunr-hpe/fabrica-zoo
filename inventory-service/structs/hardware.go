@@ -1,7 +1,6 @@
 package smd_structs
 
 import (
-	"context"
 	"encoding/json"
 )
 
@@ -265,17 +264,6 @@ type OutletLocationInfo struct {
 	Id          string `json:"Id" yaml:"Id"`
 	Description string `json:"Description" yaml:"Description"`
 	Name        string `json:"Name" yaml:"Name"`
-}
-
-// Validate implements custom validation logic for Hardware
-func (r *Hardware) Validate(ctx context.Context) error {
-	// Add custom validation logic here
-	// Example:
-	// if r.Spec.Description == "forbidden" {
-	//     return errors.New("description 'forbidden' is not allowed")
-	// }
-
-	return nil
 }
 
 // Durable Redfish properties to be stored in hardware inventory as
