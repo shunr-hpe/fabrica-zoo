@@ -5,14 +5,13 @@
 .DEFAULT_GOAL := help
 
 GO ?= go
-BACKEND ?= sqlite
 export GOTOOLCHAIN ?= auto
 
 SERVICE_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 SERVICE := inventory-service
 MODULE := github.com/openchami/inventory-service
 GROUP := inventory-service.openchami.org
-OUTPUT_sqlite := $(SERVICE_DIR)/build/$(SERVICE)-sqlite
+OUTPUT_sqlite := $(SERVICE_DIR)/build/$(SERVICE)
 OUTPUT_postgres := $(SERVICE_DIR)/build/$(SERVICE)-postgres
 
 ifneq ($(origin FABRICA_SRC),undefined)
@@ -31,18 +30,18 @@ hostpath = $(shell cygpath -m '$(1)' 2>/dev/null || printf '%s' '$(1)')
 .PHONY: help
 help:
 	@printf '%s\n' \
-		'Usage: make <target> [BACKEND=sqlite|postgres] [FABRICA_SRC=/path/to/fabrica]' \
+		'Usage: make <target> [FABRICA_SRC=/path/to/fabrica]' \
 		'' \
 		'Targets:' \
 		'  help               Show this usage' \
-		'  generate           Generate the selected backend (default: sqlite)' \
-		'  generate-sqlite    Generate build/inventory-service-sqlite/' \
+		'  generate           Generate both backends' \
+		'  generate-sqlite    Generate build/inventory-service/' \
 		'  generate-postgres  Generate build/inventory-service-postgres/' \
 		'' \
 		'Fabrica is found on PATH unless FABRICA_SRC is set.'
 
 .PHONY: generate generate-sqlite generate-postgres
-generate: generate-$(BACKEND)
+generate: generate-sqlite generate-postgres
 
 define generate_backend
 generate-$(1):

@@ -8,12 +8,12 @@ The Makefile generates and builds a service from the resource definitions in
 
 ```bash
 make                    # Show usage
-make generate           # SQLite: build/inventory-service-sqlite/
+make generate           # Generate both SQLite and PostgreSQL
+make generate-sqlite    # SQLite: build/inventory-service/
 make generate-postgres  # PostgreSQL: build/inventory-service-postgres/
 ```
 
-`make generate BACKEND=postgres` also selects PostgreSQL. The default backend is
-SQLite; `make generate-sqlite` selects it explicitly. Generation fails if its
+Use the individual targets to generate one backend. Generation fails if its
 output directory already exists, so remove or move that directory first when
 you want to regenerate it.
 
