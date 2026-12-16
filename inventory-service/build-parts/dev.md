@@ -1,18 +1,20 @@
 # inventory-service — curl examples
 
 These examples target the SMD-compatible resources generated under
-`fabrica-zoo/inventory-service/inventory-service-sqlite/`. The service exposes
+`fabrica-zoo/inventory-service/build/inventory-service/`. The service exposes
 seven resource kinds, each backed by the generic Ent `resources` table
 (SQLite). Authentication is disabled in the local build.
 
 Build and run from inside the variant directory:
 
 ```bash
-cd inventory-service-sqlite
+cd build/inventory-service
 go build -o bin/inventory-service ./cmd/server
 rm -rf data; mkdir -p data
 ./bin/inventory-service serve --port 8080 \
   --database-url "file:./data/inventory.db?_fk=1" --auth-enabled=false
+./bin/inventory-service serve --port 8080 \
+  --database-url "file:./data/inventory.db?_fk=1"
 ```
 
 Or just use the Makefile target, which builds and runs with the same flags:

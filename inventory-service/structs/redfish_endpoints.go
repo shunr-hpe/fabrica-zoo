@@ -1,6 +1,11 @@
 package smd_structs
 
+// +fabrica:storage=dedicated
 type RedfishEndpointSpec struct {
+	// ID is the endpoint xname and serves as the resource identifier.
+	//
+	// +fabrica:field:index
+	// +fabrica:field:unique
 	ID                 string        `json:"ID" yaml:"ID"`
 	Type               string        `json:"Type" yaml:"Type"`
 	Name               string        `json:"Name,omitempty" yaml:"Name,omitempty"` // user supplied descriptive name
