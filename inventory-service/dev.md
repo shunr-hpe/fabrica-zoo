@@ -8,8 +8,8 @@ The Makefile generates and builds a service from the resource definitions in
 
 ```bash
 make                    # Show usage
-make generate           # SQLite: inventory-service/inventory-service/
-make generate-postgres  # PostgreSQL: fabrica-zoo/inventory-service-postgres/
+make generate           # SQLite: build/inventory-service-sqlite/
+make generate-postgres  # PostgreSQL: build/inventory-service-postgres/
 ```
 
 `make generate BACKEND=postgres` also selects PostgreSQL. The default backend is

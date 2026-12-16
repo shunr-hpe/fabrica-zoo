@@ -12,8 +12,8 @@ SERVICE_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 SERVICE := inventory-service
 MODULE := github.com/openchami/inventory-service
 GROUP := inventory-service.openchami.org
-OUTPUT_sqlite := $(SERVICE_DIR)/$(SERVICE)
-OUTPUT_postgres := $(abspath $(SERVICE_DIR)/../$(SERVICE)-postgres)
+OUTPUT_sqlite := $(SERVICE_DIR)/build/$(SERVICE)-sqlite
+OUTPUT_postgres := $(SERVICE_DIR)/build/$(SERVICE)-postgres
 
 ifneq ($(origin FABRICA_SRC),undefined)
 ifeq ($(strip $(FABRICA_SRC)),)
@@ -36,8 +36,8 @@ help:
 		'Targets:' \
 		'  help               Show this usage' \
 		'  generate           Generate the selected backend (default: sqlite)' \
-		'  generate-sqlite    Generate inventory-service/inventory-service/' \
-		'  generate-postgres  Generate fabrica-zoo/inventory-service-postgres/' \
+		'  generate-sqlite    Generate build/inventory-service-sqlite/' \
+		'  generate-postgres  Generate build/inventory-service-postgres/' \
 		'' \
 		'Fabrica is found on PATH unless FABRICA_SRC is set.'
 
@@ -56,7 +56,8 @@ generate-$(1):
 		if [ -e '$(OUTPUT_$(1))' ] || [ -L '$(OUTPUT_$(1))' ]; then \
 			echo 'Output already exists: $(OUTPUT_$(1))' >&2; exit 1; \
 		fi; \
-		tmp=$$$$(mktemp -d '$(dir $(OUTPUT_$(1))).inventory-service-$(1).XXXXXX'); \
+		mkdir -p '$(SERVICE_DIR)/build'; \
+		tmp=$$$$(mktemp -d '$(SERVICE_DIR)/build/.inventory-service-$(1).XXXXXX'); \
 		trap 'rm -rf "$$$$tmp"' EXIT HUP INT TERM; \
 		'$(FABRICA)' init '$(SERVICE)' --module '$(MODULE)' --group '$(GROUP)' \
 			--storage-version v1 --storage-type ent --db '$(1)' \
