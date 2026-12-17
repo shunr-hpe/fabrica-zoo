@@ -7,6 +7,36 @@ The [compatibility contract](smd-compatibility-contract.md) and
 current service gaps, and validation requirements for the zoo-first migration.
 They live outside generated output so regeneration does not remove them.
 
+## Selected Fabrica baseline
+
+The migration baseline uses the Fabrica `test` branch at commit
+`1c94e479ccac3d715a90ca7fb2a73d61e720b9c6`, version
+`v0.4.16-10-g1c94e47`. A Windows amd64 binary was built and its version and
+embedded commit verified with Go 1.27.4; service generation has not yet been
+run with it. The existing `bin/fabrica` was preserved because it came from a
+different commit.
+
+For Linux generation, build a separate binary from that clean checkout and
+select it explicitly, without replacing an existing binary:
+
+```bash
+# In the Fabrica checkout:
+set -e
+test "$(git rev-parse HEAD)" = 1c94e479ccac3d715a90ca7fb2a73d61e720b9c6
+test -z "$(git status --porcelain)"
+test ! -e bin/fabrica-test-1c94e47
+GOTOOLCHAIN=go1.27.4 go build \
+  -ldflags "-X main.version=v0.4.16-10-g1c94e47 -X main.commit=1c94e47 -X main.date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  -o bin/fabrica-test-1c94e47 ./cmd/fabrica
+bin/fabrica-test-1c94e47 version
+```
+
+When generation is authorized, pass both
+`FABRICA_SRC=/path/to/fabrica` and
+`FABRICA=/path/to/fabrica/bin/fabrica-test-1c94e47` to `make`. The
+`FABRICA` override selects the verified binary rather than the older default.
+Check the commit and worktree again before generating.
+
 ## Generation
 
 The Makefile generates and builds a service from the resource definitions in
