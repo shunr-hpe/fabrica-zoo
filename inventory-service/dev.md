@@ -12,9 +12,36 @@ They live outside generated output so regeneration does not remove them.
 The migration baseline uses the Fabrica `test` branch at commit
 `1c94e479ccac3d715a90ca7fb2a73d61e720b9c6`, version
 `v0.4.16-10-g1c94e47`. A Windows amd64 binary was built and its version and
-embedded commit verified with Go 1.27.4; service generation has not yet been
-run with it. The existing `bin/fabrica` was preserved because it came from a
-different commit.
+embedded commit verified with Go 1.27.4. The existing `bin/fabrica` was
+preserved because it came from a different commit.
+
+The SQLite and PostgreSQL projects were generated and built with this binary
+on Windows using Go 1.27.4 and a session-local C compiler. An isolated SQLite
+startup and native endpoint smoke test passed; PostgreSQL was built but not
+connected to a database. Both outputs are ignored under `build/`; the
+checked-in `gen/` fixture has not yet been replaced. Their local Fabrica module
+replacement is for development only and must be resolved before release.
+
+### Generated baseline verification
+
+Both generated projects contain direct `internal/storage` calls and dedicated
+Ent adapters and schemas for all seven native resource kinds; their handlers
+do not dispatch through `plugins.Store`. Both are stamped with the selected
+Fabrica version above. No native Lock API was generated.
+
+An isolated in-memory SQLite test exercised the generated server and client
+for both projects: create, list, and get by UID for all seven kinds; and
+Component spec round-trip, update, patch, status update, required identity,
+and deletion. The serialized OpenAPI document loaded and validated, with
+the expected native CRUD and status paths for all seven kinds. This test used
+a temporary pure-Go SQLite driver and did not connect to PostgreSQL; it is
+not PostgreSQL runtime certification or SMD compatibility testing.
+
+The in-memory result of `GenerateOpenAPISpec().Validate(...)` failed on an
+unresolved schema reference before serialization, although the serialized
+document loaded and validated successfully. The HTTP handler serializes the
+document; consumers validating the in-memory Go object should resolve its
+references first.
 
 For Linux generation, build a separate binary from that clean checkout and
 select it explicitly, without replacing an existing binary:
