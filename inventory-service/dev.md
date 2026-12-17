@@ -21,6 +21,9 @@ startup and native endpoint smoke test passed; PostgreSQL was built but not
 connected to a database. Both outputs are ignored under `build/`; the
 checked-in `gen/` fixture has not yet been replaced. Their local Fabrica module
 replacement is for development only and must be resolved before release.
+The selected commit is not available from the public Go module proxy as of
+2026-12-17. Publishing it or selecting a published compatible revision and
+verifying a clean, replacement-free build remain release prerequisites.
 
 ### Generated baseline verification
 
@@ -90,18 +93,23 @@ Use the individual targets to generate one backend. Generation fails if its
 output directory already exists, so remove or move that directory first when
 you want to regenerate it.
 
-By default, `fabrica` is found on `PATH`. To use a local Fabrica checkout instead,
-set `FABRICA_SRC` to its path. The Makefile requires
-`$FABRICA_SRC/bin/fabrica`, adds a Go module replacement for that checkout, and
-sets the generated module's Go version to the checkout's version:
+By default, `fabrica` is found on `PATH`. To use a local Fabrica checkout,
+set `FABRICA_SRC` to its path. This adds a local Go module replacement and
+sets the generated module's Go version to the checkout's version. The default
+binary is `$FABRICA_SRC/bin/fabrica`; set `FABRICA` explicitly to select a
+different binary built from the same checkout:
 
 ```bash
-make generate FABRICA_SRC=/path/to/fabrica
-make generate-postgres FABRICA_SRC=/path/to/fabrica
+make generate FABRICA_SRC=/path/to/fabrica \
+  FABRICA=/path/to/fabrica/bin/fabrica-test-1c94e47
 ```
 
-Go must be installed, and SQLite builds require a C compiler. The generated
-project requires Go 1.26.10 or newer. When using Fabrica from `PATH`, set
-`GOTOOLCHAIN=go1.26.10` (or a newer version) if the installed Go is older:
-the scaffold's initial Go version may not trigger an automatic upgrade during
-generation.
+The selected Fabrica checkout and generated projects require Go 1.27.4.
+Set `GOTOOLCHAIN=go1.27.4` if the installed Go is older: the scaffold's
+initial Go version may not trigger an automatic upgrade during generation.
+SQLite builds require CGO and a C compiler. For a Windows-hosted Go toolchain,
+the generation target explicitly enables CGO for the SQLite build. Linux and
+other hosts, and all PostgreSQL builds, retain the caller's CGO setting or Go's
+default. The generated GoReleaser configuration disables CGO and is not
+suitable for releasing the SQLite service; release and CI configuration must
+be reconciled with the current service before use.

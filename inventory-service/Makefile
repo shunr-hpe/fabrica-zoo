@@ -38,7 +38,9 @@ help:
 		'  generate-sqlite    Generate build/inventory-service/' \
 		'  generate-postgres  Generate build/inventory-service-postgres/' \
 		'' \
-		'Fabrica is found on PATH unless FABRICA_SRC is set.'
+		'Fabrica is found on PATH unless FABRICA_SRC is set.' \
+		'Set FABRICA to choose a different generator binary.' \
+		'SQLite builds require CGO and a C compiler; Windows enables CGO.'
 
 .PHONY: generate generate-sqlite generate-postgres
 generate: generate-sqlite generate-postgres
@@ -70,7 +72,15 @@ generate-$(1):
 		'$(FABRICA)' add resources '$(call hostpath,$(SERVICE_DIR)/structs)'; \
 		'$(FABRICA)' generate; \
 		$(GO) mod tidy; \
-		$(GO) build ./...; \
+		go_host_os=; \
+		if [ '$(1)' = sqlite ]; then \
+			go_host_os=$$$$($(GO) env GOHOSTOS); \
+		fi; \
+		if [ '$(1)' = sqlite ] && [ "$$$$go_host_os" = windows ]; then \
+			CGO_ENABLED=1 $(GO) build ./...; \
+		else \
+			$(GO) build ./...; \
+		fi; \
 		cd '$(dir $(OUTPUT_$(1)))'; \
 		mv "$$$$tmp/$(SERVICE)" '$(OUTPUT_$(1))'
 endef
