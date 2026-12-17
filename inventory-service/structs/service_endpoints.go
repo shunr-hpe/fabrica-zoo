@@ -9,10 +9,12 @@ import "encoding/json"
 // +fabrica:storage=dedicated
 // +fabrica:index:fields=RedfishType,RfEndpointID:unique
 type ServiceEndpointSpec struct {
+	Description string `json:"description,omitempty" yaml:"description,omitempty" validate:"max=200"`
+
 	// +fabrica:field:notnull
-	RfEndpointID string `json:"RedfishEndpointID" yaml:"RedfishEndpointID"`
+	RfEndpointID string `json:"RedfishEndpointID" yaml:"RedfishEndpointID" validate:"required"`
 	// +fabrica:field:notnull
-	RedfishType    string `json:"RedfishType" yaml:"RedfishType"`
+	RedfishType    string `json:"RedfishType" yaml:"RedfishType" validate:"required"`
 	RedfishSubtype string `json:"RedfishSubtype,omitempty" yaml:"RedfishSubtype,omitempty"`
 	UUID           string `json:"UUID" yaml:"UUID"`
 	OdataID        string `json:"OdataID" yaml:"OdataID"`

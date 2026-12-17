@@ -45,6 +45,13 @@ The Makefile generates and builds a service from the resource definitions in
 `ServiceEndpoint` uses a dedicated table with a composite unique index on
 `RedfishType` and `RfEndpointID`; both fields are required.
 
+The other generated resources use a required, unique business ID (or `label`
+for Group). The source structs also retain the current service's description
+fields. Required tags and Ent constraints enforce identity during generated
+storage writes; request validation also applies the tags in strict mode.
+The current service's JSON-schema validation and schema overrides still need
+to be integrated; the generated `Validate` stubs do not implement them.
+
 ```bash
 make                    # Show usage
 make generate           # Generate both SQLite and PostgreSQL
