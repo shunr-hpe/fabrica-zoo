@@ -1,5 +1,14 @@
 # inventory-service generation
 
+## SMD compatibility planning
+
+The [compatibility contract](smd-compatibility-contract.md) and
+[per-operation matrix](smd-compatibility-matrix.csv) record the SMD API surface,
+current service gaps, and validation requirements for the zoo-first migration.
+They live outside generated output so regeneration does not remove them.
+
+## Generation
+
 The Makefile generates and builds a service from the resource definitions in
 [`structs/`](structs). Run it from this directory on Linux:
 
