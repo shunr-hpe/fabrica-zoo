@@ -24,11 +24,14 @@ type Hardware struct {
 // HardwareSpec defines the desired state of Hardware
 // +fabrica:storage=dedicated
 type HardwareSpec struct {
+	Description string `json:"description,omitempty" yaml:"description,omitempty" validate:"max=200"`
+
 	// ID is the hardware xname and serves as the resource identifier.
 	//
 	// +fabrica:field:index
 	// +fabrica:field:unique
-	ID      string `json:"ID" yaml:"ID"`
+	// +fabrica:field:notnull
+	ID      string `json:"ID" yaml:"ID" validate:"required"`
 	Type    string `json:"Type" yaml:"Type"`
 	Ordinal int    `json:"Ordinal" yaml:"Ordinal"`
 	Status  string `json:"Status" yaml:"Status"`

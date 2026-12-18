@@ -37,6 +37,8 @@ type ServiceEndpoint struct {
 	UpdatedAt time.Time `json:"updated_at,omitempty"`
 	// Resource version for ETags
 	ResourceVersion string `json:"resource_version,omitempty"`
+	// Description
+	Description string `json:"description,omitempty"`
 	// RfEndpointID
 	RedfishEndpointID string `json:"RedfishEndpointID,omitempty"`
 	// RedfishType
@@ -65,7 +67,7 @@ func (*ServiceEndpoint) scanValues(columns []string) ([]any, error) {
 			values[i] = new([]byte)
 		case serviceendpoint.FieldID:
 			values[i] = new(sql.NullInt64)
-		case serviceendpoint.FieldUID, serviceendpoint.FieldName, serviceendpoint.FieldNamespace, serviceendpoint.FieldAPIVersion, serviceendpoint.FieldKind, serviceendpoint.FieldResourceVersion, serviceendpoint.FieldRedfishEndpointID, serviceendpoint.FieldRedfishType, serviceendpoint.FieldRedfishSubtype, serviceendpoint.FieldUUID, serviceendpoint.FieldOdataID, serviceendpoint.FieldRedfishEndpointFQDN, serviceendpoint.FieldRedfishURL:
+		case serviceendpoint.FieldUID, serviceendpoint.FieldName, serviceendpoint.FieldNamespace, serviceendpoint.FieldAPIVersion, serviceendpoint.FieldKind, serviceendpoint.FieldResourceVersion, serviceendpoint.FieldDescription, serviceendpoint.FieldRedfishEndpointID, serviceendpoint.FieldRedfishType, serviceendpoint.FieldRedfishSubtype, serviceendpoint.FieldUUID, serviceendpoint.FieldOdataID, serviceendpoint.FieldRedfishEndpointFQDN, serviceendpoint.FieldRedfishURL:
 			values[i] = new(sql.NullString)
 		case serviceendpoint.FieldCreatedAt, serviceendpoint.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
@@ -145,6 +147,12 @@ func (_m *ServiceEndpoint) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field resource_version", values[i])
 			} else if value.Valid {
 				_m.ResourceVersion = value.String
+			}
+		case serviceendpoint.FieldDescription:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field description", values[i])
+			} else if value.Valid {
+				_m.Description = value.String
 			}
 		case serviceendpoint.FieldRedfishEndpointID:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -256,6 +264,9 @@ func (_m *ServiceEndpoint) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("resource_version=")
 	builder.WriteString(_m.ResourceVersion)
+	builder.WriteString(", ")
+	builder.WriteString("description=")
+	builder.WriteString(_m.Description)
 	builder.WriteString(", ")
 	builder.WriteString("RedfishEndpointID=")
 	builder.WriteString(_m.RedfishEndpointID)

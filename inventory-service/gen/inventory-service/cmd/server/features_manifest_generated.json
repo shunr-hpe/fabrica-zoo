@@ -23,7 +23,7 @@
     "../../internal/middleware/conditional_middleware_generated.go": "613c5c3889624bf1feea5b7f393f3f1caa31671bc007528bb95debc026843a0e",
     "../../internal/middleware/validation_middleware_generated.go": "34a9572341a7c3d2bd05798971f90ebe97575c4b7d3298914c8897ce2e6a3651",
     "../../internal/middleware/versioning_middleware_generated.go": "e1f83a5476bce906fa1205cc7d6e41eb554c1ead7f6102e23c9687a70ec31821",
-    "features_generated.go": "ad9c24ccc6d1d2d141c638bd4016ff0e3daae33f1b0fd17e7472ed97f0c98c26",
-    "runtime_helpers_generated.go": "912dafe754ef902ef2c787ec5c6486e9a6b2f67bfeb35b2934fc20d89ebc504b"
+    "features_generated.go": "710871d2cb21c0c961f8c98ec373d1c927c570dde7f5802973900465412d5179",
+    "runtime_helpers_generated.go": "5b3dad76f4d80e1df49f061ed00c4bfde44e8fa7ddb7cad26a89513b38c7ac13"
   }
 }

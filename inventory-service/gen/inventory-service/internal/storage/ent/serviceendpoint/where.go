@@ -94,6 +94,11 @@ func ResourceVersion(v string) predicate.ServiceEndpoint {
 	return predicate.ServiceEndpoint(sql.FieldEQ(FieldResourceVersion, v))
 }
 
+// Description applies equality check predicate on the "description" field. It's identical to DescriptionEQ.
+func Description(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldEQ(FieldDescription, v))
+}
+
 // RedfishEndpointID applies equality check predicate on the "RedfishEndpointID" field. It's identical to RedfishEndpointIDEQ.
 func RedfishEndpointID(v string) predicate.ServiceEndpoint {
 	return predicate.ServiceEndpoint(sql.FieldEQ(FieldRedfishEndpointID, v))
@@ -622,6 +627,81 @@ func ResourceVersionEqualFold(v string) predicate.ServiceEndpoint {
 // ResourceVersionContainsFold applies the ContainsFold predicate on the "resource_version" field.
 func ResourceVersionContainsFold(v string) predicate.ServiceEndpoint {
 	return predicate.ServiceEndpoint(sql.FieldContainsFold(FieldResourceVersion, v))
+}
+
+// DescriptionEQ applies the EQ predicate on the "description" field.
+func DescriptionEQ(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldEQ(FieldDescription, v))
+}
+
+// DescriptionNEQ applies the NEQ predicate on the "description" field.
+func DescriptionNEQ(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldNEQ(FieldDescription, v))
+}
+
+// DescriptionIn applies the In predicate on the "description" field.
+func DescriptionIn(vs ...string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldIn(FieldDescription, vs...))
+}
+
+// DescriptionNotIn applies the NotIn predicate on the "description" field.
+func DescriptionNotIn(vs ...string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldNotIn(FieldDescription, vs...))
+}
+
+// DescriptionGT applies the GT predicate on the "description" field.
+func DescriptionGT(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldGT(FieldDescription, v))
+}
+
+// DescriptionGTE applies the GTE predicate on the "description" field.
+func DescriptionGTE(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldGTE(FieldDescription, v))
+}
+
+// DescriptionLT applies the LT predicate on the "description" field.
+func DescriptionLT(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldLT(FieldDescription, v))
+}
+
+// DescriptionLTE applies the LTE predicate on the "description" field.
+func DescriptionLTE(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldLTE(FieldDescription, v))
+}
+
+// DescriptionContains applies the Contains predicate on the "description" field.
+func DescriptionContains(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldContains(FieldDescription, v))
+}
+
+// DescriptionHasPrefix applies the HasPrefix predicate on the "description" field.
+func DescriptionHasPrefix(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldHasPrefix(FieldDescription, v))
+}
+
+// DescriptionHasSuffix applies the HasSuffix predicate on the "description" field.
+func DescriptionHasSuffix(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldHasSuffix(FieldDescription, v))
+}
+
+// DescriptionIsNil applies the IsNil predicate on the "description" field.
+func DescriptionIsNil() predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldIsNull(FieldDescription))
+}
+
+// DescriptionNotNil applies the NotNil predicate on the "description" field.
+func DescriptionNotNil() predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldNotNull(FieldDescription))
+}
+
+// DescriptionEqualFold applies the EqualFold predicate on the "description" field.
+func DescriptionEqualFold(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldEqualFold(FieldDescription, v))
+}
+
+// DescriptionContainsFold applies the ContainsFold predicate on the "description" field.
+func DescriptionContainsFold(v string) predicate.ServiceEndpoint {
+	return predicate.ServiceEndpoint(sql.FieldContainsFold(FieldDescription, v))
 }
 
 // RedfishEndpointIDEQ applies the EQ predicate on the "RedfishEndpointID" field.

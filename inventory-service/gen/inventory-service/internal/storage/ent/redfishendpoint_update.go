@@ -130,6 +130,26 @@ func (_u *RedfishEndpointUpdate) SetNillableResourceVersion(v *string) *RedfishE
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *RedfishEndpointUpdate) SetDescription(v string) *RedfishEndpointUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *RedfishEndpointUpdate) SetNillableDescription(v *string) *RedfishEndpointUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *RedfishEndpointUpdate) ClearDescription() *RedfishEndpointUpdate {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *RedfishEndpointUpdate) SetSpecID(v string) *RedfishEndpointUpdate {
 	_u.mutation.SetSpecID(v)
@@ -141,12 +161,6 @@ func (_u *RedfishEndpointUpdate) SetNillableSpecID(v *string) *RedfishEndpointUp
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *RedfishEndpointUpdate) ClearSpecID() *RedfishEndpointUpdate {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -516,6 +530,11 @@ func (_u *RedfishEndpointUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "RedfishEndpoint.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := redfishendpoint.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "RedfishEndpoint.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -563,11 +582,14 @@ func (_u *RedfishEndpointUpdate) sqlSave(ctx context.Context) (_node int, err er
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(redfishendpoint.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(redfishendpoint.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(redfishendpoint.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(redfishendpoint.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(redfishendpoint.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(redfishendpoint.FieldType, field.TypeString, value)
@@ -790,6 +812,26 @@ func (_u *RedfishEndpointUpdateOne) SetNillableResourceVersion(v *string) *Redfi
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *RedfishEndpointUpdateOne) SetDescription(v string) *RedfishEndpointUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *RedfishEndpointUpdateOne) SetNillableDescription(v *string) *RedfishEndpointUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *RedfishEndpointUpdateOne) ClearDescription() *RedfishEndpointUpdateOne {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *RedfishEndpointUpdateOne) SetSpecID(v string) *RedfishEndpointUpdateOne {
 	_u.mutation.SetSpecID(v)
@@ -801,12 +843,6 @@ func (_u *RedfishEndpointUpdateOne) SetNillableSpecID(v *string) *RedfishEndpoin
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *RedfishEndpointUpdateOne) ClearSpecID() *RedfishEndpointUpdateOne {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -1189,6 +1225,11 @@ func (_u *RedfishEndpointUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "RedfishEndpoint.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := redfishendpoint.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "RedfishEndpoint.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -1253,11 +1294,14 @@ func (_u *RedfishEndpointUpdateOne) sqlSave(ctx context.Context) (_node *Redfish
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(redfishendpoint.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(redfishendpoint.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(redfishendpoint.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(redfishendpoint.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(redfishendpoint.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(redfishendpoint.FieldType, field.TypeString, value)

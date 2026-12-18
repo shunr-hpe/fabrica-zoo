@@ -37,6 +37,8 @@ type Component struct {
 	UpdatedAt time.Time `json:"updated_at,omitempty"`
 	// Resource version for ETags
 	ResourceVersion string `json:"resource_version,omitempty"`
+	// Description
+	Description string `json:"description,omitempty"`
 	// ID
 	SpecID string `json:"spec_ID,omitempty"`
 	// Type
@@ -81,7 +83,7 @@ func (*Component) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullBool)
 		case component.FieldID:
 			values[i] = new(sql.NullInt64)
-		case component.FieldUID, component.FieldName, component.FieldNamespace, component.FieldAPIVersion, component.FieldKind, component.FieldResourceVersion, component.FieldSpecID, component.FieldType, component.FieldState, component.FieldFlag, component.FieldSoftwareStatus, component.FieldRole, component.FieldSubRole, component.FieldNID, component.FieldSubtype, component.FieldNetType, component.FieldArch, component.FieldClass:
+		case component.FieldUID, component.FieldName, component.FieldNamespace, component.FieldAPIVersion, component.FieldKind, component.FieldResourceVersion, component.FieldDescription, component.FieldSpecID, component.FieldType, component.FieldState, component.FieldFlag, component.FieldSoftwareStatus, component.FieldRole, component.FieldSubRole, component.FieldNID, component.FieldSubtype, component.FieldNetType, component.FieldArch, component.FieldClass:
 			values[i] = new(sql.NullString)
 		case component.FieldCreatedAt, component.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
@@ -161,6 +163,12 @@ func (_m *Component) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field resource_version", values[i])
 			} else if value.Valid {
 				_m.ResourceVersion = value.String
+			}
+		case component.FieldDescription:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field description", values[i])
+			} else if value.Valid {
+				_m.Description = value.String
 			}
 		case component.FieldSpecID:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -315,6 +323,9 @@ func (_m *Component) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("resource_version=")
 	builder.WriteString(_m.ResourceVersion)
+	builder.WriteString(", ")
+	builder.WriteString("description=")
+	builder.WriteString(_m.Description)
 	builder.WriteString(", ")
 	builder.WriteString("spec_ID=")
 	builder.WriteString(_m.SpecID)

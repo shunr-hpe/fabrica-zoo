@@ -40,6 +40,7 @@ help:
 		'' \
 		'Fabrica is found on PATH unless FABRICA_SRC is set.' \
 		'Set FABRICA to choose a different generator binary.' \
+		'Set FABRICA_MODULE_REPLACE to a relative local replacement.' \
 		'SQLite builds require CGO and a C compiler; Windows enables CGO.'
 
 .PHONY: generate generate-sqlite generate-postgres
@@ -56,6 +57,14 @@ generate-$(1):
 		fi; \
 		if [ -e '$(OUTPUT_$(1))' ] || [ -L '$(OUTPUT_$(1))' ]; then \
 			echo 'Output already exists: $(OUTPUT_$(1))' >&2; exit 1; \
+		fi; \
+		if [ -n '$(FABRICA_MODULE_REPLACE)' ]; then \
+			test -n '$(FABRICA_ROOT)' || { echo 'FABRICA_MODULE_REPLACE requires FABRICA_SRC' >&2; exit 1; }; \
+			relative='$(FABRICA_MODULE_REPLACE)'; \
+			case "$$$$relative" in ../*) ;; *) echo 'FABRICA_MODULE_REPLACE must start with ../' >&2; exit 1 ;; esac; \
+			relative_parent=$$$${relative#../}; \
+			test '$(dir $(OUTPUT_$(1)))'"$$$$relative_parent/go.mod" -ef '$(FABRICA_ROOT)/go.mod' || \
+				{ echo 'FABRICA_MODULE_REPLACE does not point to FABRICA_SRC from the output directory' >&2; exit 1; }; \
 		fi; \
 		mkdir -p '$(SERVICE_DIR)/build'; \
 		tmp=$$$$(mktemp -d '$(SERVICE_DIR)/build/.inventory-service-$(1).XXXXXX'); \
@@ -80,6 +89,9 @@ generate-$(1):
 			CGO_ENABLED=1 $(GO) build ./...; \
 		else \
 			$(GO) build ./...; \
+		fi; \
+		if [ -n '$(FABRICA_MODULE_REPLACE)' ]; then \
+			$(GO) mod edit -replace 'github.com/openchami/fabrica=$(FABRICA_MODULE_REPLACE)'; \
 		fi; \
 		cd '$(dir $(OUTPUT_$(1)))'; \
 		mv "$$$$tmp/$(SERVICE)" '$(OUTPUT_$(1))'

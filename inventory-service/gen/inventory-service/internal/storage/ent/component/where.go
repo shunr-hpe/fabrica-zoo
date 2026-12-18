@@ -94,6 +94,11 @@ func ResourceVersion(v string) predicate.Component {
 	return predicate.Component(sql.FieldEQ(FieldResourceVersion, v))
 }
 
+// Description applies equality check predicate on the "description" field. It's identical to DescriptionEQ.
+func Description(v string) predicate.Component {
+	return predicate.Component(sql.FieldEQ(FieldDescription, v))
+}
+
 // SpecID applies equality check predicate on the "spec_ID" field. It's identical to SpecIDEQ.
 func SpecID(v string) predicate.Component {
 	return predicate.Component(sql.FieldEQ(FieldSpecID, v))
@@ -659,6 +664,81 @@ func ResourceVersionContainsFold(v string) predicate.Component {
 	return predicate.Component(sql.FieldContainsFold(FieldResourceVersion, v))
 }
 
+// DescriptionEQ applies the EQ predicate on the "description" field.
+func DescriptionEQ(v string) predicate.Component {
+	return predicate.Component(sql.FieldEQ(FieldDescription, v))
+}
+
+// DescriptionNEQ applies the NEQ predicate on the "description" field.
+func DescriptionNEQ(v string) predicate.Component {
+	return predicate.Component(sql.FieldNEQ(FieldDescription, v))
+}
+
+// DescriptionIn applies the In predicate on the "description" field.
+func DescriptionIn(vs ...string) predicate.Component {
+	return predicate.Component(sql.FieldIn(FieldDescription, vs...))
+}
+
+// DescriptionNotIn applies the NotIn predicate on the "description" field.
+func DescriptionNotIn(vs ...string) predicate.Component {
+	return predicate.Component(sql.FieldNotIn(FieldDescription, vs...))
+}
+
+// DescriptionGT applies the GT predicate on the "description" field.
+func DescriptionGT(v string) predicate.Component {
+	return predicate.Component(sql.FieldGT(FieldDescription, v))
+}
+
+// DescriptionGTE applies the GTE predicate on the "description" field.
+func DescriptionGTE(v string) predicate.Component {
+	return predicate.Component(sql.FieldGTE(FieldDescription, v))
+}
+
+// DescriptionLT applies the LT predicate on the "description" field.
+func DescriptionLT(v string) predicate.Component {
+	return predicate.Component(sql.FieldLT(FieldDescription, v))
+}
+
+// DescriptionLTE applies the LTE predicate on the "description" field.
+func DescriptionLTE(v string) predicate.Component {
+	return predicate.Component(sql.FieldLTE(FieldDescription, v))
+}
+
+// DescriptionContains applies the Contains predicate on the "description" field.
+func DescriptionContains(v string) predicate.Component {
+	return predicate.Component(sql.FieldContains(FieldDescription, v))
+}
+
+// DescriptionHasPrefix applies the HasPrefix predicate on the "description" field.
+func DescriptionHasPrefix(v string) predicate.Component {
+	return predicate.Component(sql.FieldHasPrefix(FieldDescription, v))
+}
+
+// DescriptionHasSuffix applies the HasSuffix predicate on the "description" field.
+func DescriptionHasSuffix(v string) predicate.Component {
+	return predicate.Component(sql.FieldHasSuffix(FieldDescription, v))
+}
+
+// DescriptionIsNil applies the IsNil predicate on the "description" field.
+func DescriptionIsNil() predicate.Component {
+	return predicate.Component(sql.FieldIsNull(FieldDescription))
+}
+
+// DescriptionNotNil applies the NotNil predicate on the "description" field.
+func DescriptionNotNil() predicate.Component {
+	return predicate.Component(sql.FieldNotNull(FieldDescription))
+}
+
+// DescriptionEqualFold applies the EqualFold predicate on the "description" field.
+func DescriptionEqualFold(v string) predicate.Component {
+	return predicate.Component(sql.FieldEqualFold(FieldDescription, v))
+}
+
+// DescriptionContainsFold applies the ContainsFold predicate on the "description" field.
+func DescriptionContainsFold(v string) predicate.Component {
+	return predicate.Component(sql.FieldContainsFold(FieldDescription, v))
+}
+
 // SpecIDEQ applies the EQ predicate on the "spec_ID" field.
 func SpecIDEQ(v string) predicate.Component {
 	return predicate.Component(sql.FieldEQ(FieldSpecID, v))
@@ -712,16 +792,6 @@ func SpecIDHasPrefix(v string) predicate.Component {
 // SpecIDHasSuffix applies the HasSuffix predicate on the "spec_ID" field.
 func SpecIDHasSuffix(v string) predicate.Component {
 	return predicate.Component(sql.FieldHasSuffix(FieldSpecID, v))
-}
-
-// SpecIDIsNil applies the IsNil predicate on the "spec_ID" field.
-func SpecIDIsNil() predicate.Component {
-	return predicate.Component(sql.FieldIsNull(FieldSpecID))
-}
-
-// SpecIDNotNil applies the NotNil predicate on the "spec_ID" field.
-func SpecIDNotNil() predicate.Component {
-	return predicate.Component(sql.FieldNotNull(FieldSpecID))
 }
 
 // SpecIDEqualFold applies the EqualFold predicate on the "spec_ID" field.

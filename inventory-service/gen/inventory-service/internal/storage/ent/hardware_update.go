@@ -130,6 +130,26 @@ func (_u *HardwareUpdate) SetNillableResourceVersion(v *string) *HardwareUpdate 
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *HardwareUpdate) SetDescription(v string) *HardwareUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *HardwareUpdate) SetNillableDescription(v *string) *HardwareUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *HardwareUpdate) ClearDescription() *HardwareUpdate {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *HardwareUpdate) SetSpecID(v string) *HardwareUpdate {
 	_u.mutation.SetSpecID(v)
@@ -141,12 +161,6 @@ func (_u *HardwareUpdate) SetNillableSpecID(v *string) *HardwareUpdate {
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *HardwareUpdate) ClearSpecID() *HardwareUpdate {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -717,6 +731,11 @@ func (_u *HardwareUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Hardware.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := hardware.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "Hardware.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -764,11 +783,14 @@ func (_u *HardwareUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(hardware.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(hardware.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(hardware.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(hardware.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(hardware.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(hardware.FieldType, field.TypeString, value)
@@ -1181,6 +1203,26 @@ func (_u *HardwareUpdateOne) SetNillableResourceVersion(v *string) *HardwareUpda
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *HardwareUpdateOne) SetDescription(v string) *HardwareUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *HardwareUpdateOne) SetNillableDescription(v *string) *HardwareUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *HardwareUpdateOne) ClearDescription() *HardwareUpdateOne {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *HardwareUpdateOne) SetSpecID(v string) *HardwareUpdateOne {
 	_u.mutation.SetSpecID(v)
@@ -1192,12 +1234,6 @@ func (_u *HardwareUpdateOne) SetNillableSpecID(v *string) *HardwareUpdateOne {
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *HardwareUpdateOne) ClearSpecID() *HardwareUpdateOne {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -1781,6 +1817,11 @@ func (_u *HardwareUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Hardware.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := hardware.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "Hardware.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -1845,11 +1886,14 @@ func (_u *HardwareUpdateOne) sqlSave(ctx context.Context) (_node *Hardware, err 
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(hardware.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(hardware.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(hardware.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(hardware.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(hardware.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(hardware.FieldType, field.TypeString, value)

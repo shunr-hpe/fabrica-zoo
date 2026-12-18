@@ -23,11 +23,14 @@ type Component struct {
 
 // +fabrica:storage=dedicated
 type ComponentSpec struct {
+	Description string `json:"description,omitempty" yaml:"description,omitempty" validate:"max=200"`
+
 	// ID is the component xname and serves as the resource identifier.
 	//
 	// +fabrica:field:index
 	// +fabrica:field:unique
-	ID                  string      `json:"ID" yaml:"ID"`
+	// +fabrica:field:notnull
+	ID                  string      `json:"ID" yaml:"ID" validate:"required"`
 	Type                string      `json:"Type" yaml:"Type"`
 	State               string      `json:"State,omitempty" yaml:"State,omitempty"`
 	Flag                string      `json:"Flag,omitempty" yaml:"Flag,omitempty"`

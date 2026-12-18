@@ -48,7 +48,8 @@ var (
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "resource_version", Type: field.TypeString, Default: "1"},
-		{Name: "spec_id", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "description", Type: field.TypeString, Nullable: true},
+		{Name: "spec_id", Type: field.TypeString, Unique: true},
 		{Name: "type", Type: field.TypeString, Nullable: true},
 		{Name: "state", Type: field.TypeString, Nullable: true},
 		{Name: "flag", Type: field.TypeString, Nullable: true},
@@ -83,7 +84,7 @@ var (
 			{
 				Name:    "component_spec_id",
 				Unique:  false,
-				Columns: []*schema.Column{ComponentsColumns[10]},
+				Columns: []*schema.Column{ComponentsColumns[11]},
 			},
 		},
 	}
@@ -99,7 +100,8 @@ var (
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "resource_version", Type: field.TypeString, Default: "1"},
-		{Name: "spec_id", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "description", Type: field.TypeString, Nullable: true},
+		{Name: "spec_id", Type: field.TypeString, Unique: true},
 		{Name: "type", Type: field.TypeString, Nullable: true},
 		{Name: "domain", Type: field.TypeString, Nullable: true},
 		{Name: "fqdn", Type: field.TypeString, Nullable: true},
@@ -138,7 +140,7 @@ var (
 			{
 				Name:    "componentendpoint_spec_id",
 				Unique:  false,
-				Columns: []*schema.Column{ComponentEndpointsColumns[10]},
+				Columns: []*schema.Column{ComponentEndpointsColumns[11]},
 			},
 		},
 	}
@@ -154,7 +156,8 @@ var (
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "resource_version", Type: field.TypeString, Default: "1"},
-		{Name: "spec_id", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "description", Type: field.TypeString, Nullable: true},
+		{Name: "spec_id", Type: field.TypeString, Unique: true},
 		{Name: "mac_address", Type: field.TypeString, Nullable: true},
 		{Name: "last_update", Type: field.TypeString, Nullable: true},
 		{Name: "component_id", Type: field.TypeString, Nullable: true},
@@ -180,7 +183,7 @@ var (
 			{
 				Name:    "ethernetinterface_spec_id",
 				Unique:  false,
-				Columns: []*schema.Column{EthernetInterfacesColumns[10]},
+				Columns: []*schema.Column{EthernetInterfacesColumns[11]},
 			},
 		},
 	}
@@ -196,7 +199,8 @@ var (
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "resource_version", Type: field.TypeString, Default: "1"},
-		{Name: "label", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "description", Type: field.TypeString, Nullable: true},
+		{Name: "label", Type: field.TypeString, Unique: true},
 		{Name: "exclusive_group", Type: field.TypeString, Nullable: true},
 		{Name: "tags", Type: field.TypeJSON, Nullable: true},
 		{Name: "members", Type: field.TypeJSON, Nullable: true},
@@ -220,7 +224,7 @@ var (
 			{
 				Name:    "group_label",
 				Unique:  false,
-				Columns: []*schema.Column{GroupsColumns[10]},
+				Columns: []*schema.Column{GroupsColumns[11]},
 			},
 		},
 	}
@@ -236,7 +240,8 @@ var (
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "resource_version", Type: field.TypeString, Default: "1"},
-		{Name: "spec_id", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "description", Type: field.TypeString, Nullable: true},
+		{Name: "spec_id", Type: field.TypeString, Unique: true},
 		{Name: "type", Type: field.TypeString, Nullable: true},
 		{Name: "ordinal", Type: field.TypeInt, Nullable: true},
 		{Name: "status", Type: field.TypeString, Nullable: true},
@@ -285,7 +290,7 @@ var (
 			{
 				Name:    "hardware_spec_id",
 				Unique:  false,
-				Columns: []*schema.Column{HardwaresColumns[10]},
+				Columns: []*schema.Column{HardwaresColumns[11]},
 			},
 		},
 	}
@@ -329,7 +334,8 @@ var (
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "resource_version", Type: field.TypeString, Default: "1"},
-		{Name: "spec_id", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "description", Type: field.TypeString, Nullable: true},
+		{Name: "spec_id", Type: field.TypeString, Unique: true},
 		{Name: "type", Type: field.TypeString, Nullable: true},
 		{Name: "spec_name", Type: field.TypeString, Nullable: true},
 		{Name: "hostname", Type: field.TypeString, Nullable: true},
@@ -366,7 +372,7 @@ var (
 			{
 				Name:    "redfishendpoint_spec_id",
 				Unique:  false,
-				Columns: []*schema.Column{RedfishEndpointsColumns[10]},
+				Columns: []*schema.Column{RedfishEndpointsColumns[11]},
 			},
 		},
 	}
@@ -425,6 +431,7 @@ var (
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 		{Name: "resource_version", Type: field.TypeString, Default: "1"},
+		{Name: "description", Type: field.TypeString, Nullable: true},
 		{Name: "redfish_endpoint_id", Type: field.TypeString},
 		{Name: "redfish_type", Type: field.TypeString},
 		{Name: "redfish_subtype", Type: field.TypeString, Nullable: true},
@@ -453,7 +460,7 @@ var (
 			{
 				Name:    "serviceendpoint_redfish_type_redfish_endpoint_id",
 				Unique:  true,
-				Columns: []*schema.Column{ServiceEndpointsColumns[11], ServiceEndpointsColumns[10]},
+				Columns: []*schema.Column{ServiceEndpointsColumns[12], ServiceEndpointsColumns[11]},
 			},
 		},
 	}

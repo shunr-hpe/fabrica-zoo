@@ -130,6 +130,26 @@ func (_u *EthernetInterfaceUpdate) SetNillableResourceVersion(v *string) *Ethern
 	return _u
 }
 
+// SetDescription sets the "Description" field.
+func (_u *EthernetInterfaceUpdate) SetDescription(v string) *EthernetInterfaceUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "Description" field if the given value is not nil.
+func (_u *EthernetInterfaceUpdate) SetNillableDescription(v *string) *EthernetInterfaceUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "Description" field.
+func (_u *EthernetInterfaceUpdate) ClearDescription() *EthernetInterfaceUpdate {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *EthernetInterfaceUpdate) SetSpecID(v string) *EthernetInterfaceUpdate {
 	_u.mutation.SetSpecID(v)
@@ -141,12 +161,6 @@ func (_u *EthernetInterfaceUpdate) SetNillableSpecID(v *string) *EthernetInterfa
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *EthernetInterfaceUpdate) ClearSpecID() *EthernetInterfaceUpdate {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -296,6 +310,11 @@ func (_u *EthernetInterfaceUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "EthernetInterface.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := ethernetinterface.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "EthernetInterface.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -343,11 +362,14 @@ func (_u *EthernetInterfaceUpdate) sqlSave(ctx context.Context) (_node int, err 
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(ethernetinterface.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(ethernetinterface.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(ethernetinterface.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(ethernetinterface.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(ethernetinterface.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.MACAddress(); ok {
 		_spec.SetField(ethernetinterface.FieldMACAddress, field.TypeString, value)
@@ -504,6 +526,26 @@ func (_u *EthernetInterfaceUpdateOne) SetNillableResourceVersion(v *string) *Eth
 	return _u
 }
 
+// SetDescription sets the "Description" field.
+func (_u *EthernetInterfaceUpdateOne) SetDescription(v string) *EthernetInterfaceUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "Description" field if the given value is not nil.
+func (_u *EthernetInterfaceUpdateOne) SetNillableDescription(v *string) *EthernetInterfaceUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "Description" field.
+func (_u *EthernetInterfaceUpdateOne) ClearDescription() *EthernetInterfaceUpdateOne {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *EthernetInterfaceUpdateOne) SetSpecID(v string) *EthernetInterfaceUpdateOne {
 	_u.mutation.SetSpecID(v)
@@ -515,12 +557,6 @@ func (_u *EthernetInterfaceUpdateOne) SetNillableSpecID(v *string) *EthernetInte
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *EthernetInterfaceUpdateOne) ClearSpecID() *EthernetInterfaceUpdateOne {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -683,6 +719,11 @@ func (_u *EthernetInterfaceUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "EthernetInterface.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := ethernetinterface.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "EthernetInterface.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -747,11 +788,14 @@ func (_u *EthernetInterfaceUpdateOne) sqlSave(ctx context.Context) (_node *Ether
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(ethernetinterface.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(ethernetinterface.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(ethernetinterface.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(ethernetinterface.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(ethernetinterface.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.MACAddress(); ok {
 		_spec.SetField(ethernetinterface.FieldMACAddress, field.TypeString, value)

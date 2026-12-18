@@ -37,6 +37,8 @@ type RedfishEndpoint struct {
 	UpdatedAt time.Time `json:"updated_at,omitempty"`
 	// Resource version for ETags
 	ResourceVersion string `json:"resource_version,omitempty"`
+	// Description
+	Description string `json:"description,omitempty"`
 	// ID
 	SpecID string `json:"spec_ID,omitempty"`
 	// Type
@@ -85,7 +87,7 @@ func (*RedfishEndpoint) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullBool)
 		case redfishendpoint.FieldID:
 			values[i] = new(sql.NullInt64)
-		case redfishendpoint.FieldUID, redfishendpoint.FieldName, redfishendpoint.FieldNamespace, redfishendpoint.FieldAPIVersion, redfishendpoint.FieldKind, redfishendpoint.FieldResourceVersion, redfishendpoint.FieldSpecID, redfishendpoint.FieldType, redfishendpoint.FieldSpecName, redfishendpoint.FieldHostname, redfishendpoint.FieldDomain, redfishendpoint.FieldFQDN, redfishendpoint.FieldUUID, redfishendpoint.FieldUser, redfishendpoint.FieldPassword, redfishendpoint.FieldMACAddr, redfishendpoint.FieldIPAddress, redfishendpoint.FieldTemplateID:
+		case redfishendpoint.FieldUID, redfishendpoint.FieldName, redfishendpoint.FieldNamespace, redfishendpoint.FieldAPIVersion, redfishendpoint.FieldKind, redfishendpoint.FieldResourceVersion, redfishendpoint.FieldDescription, redfishendpoint.FieldSpecID, redfishendpoint.FieldType, redfishendpoint.FieldSpecName, redfishendpoint.FieldHostname, redfishendpoint.FieldDomain, redfishendpoint.FieldFQDN, redfishendpoint.FieldUUID, redfishendpoint.FieldUser, redfishendpoint.FieldPassword, redfishendpoint.FieldMACAddr, redfishendpoint.FieldIPAddress, redfishendpoint.FieldTemplateID:
 			values[i] = new(sql.NullString)
 		case redfishendpoint.FieldCreatedAt, redfishendpoint.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
@@ -165,6 +167,12 @@ func (_m *RedfishEndpoint) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field resource_version", values[i])
 			} else if value.Valid {
 				_m.ResourceVersion = value.String
+			}
+		case redfishendpoint.FieldDescription:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field description", values[i])
+			} else if value.Valid {
+				_m.Description = value.String
 			}
 		case redfishendpoint.FieldSpecID:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -332,6 +340,9 @@ func (_m *RedfishEndpoint) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("resource_version=")
 	builder.WriteString(_m.ResourceVersion)
+	builder.WriteString(", ")
+	builder.WriteString("description=")
+	builder.WriteString(_m.Description)
 	builder.WriteString(", ")
 	builder.WriteString("spec_ID=")
 	builder.WriteString(_m.SpecID)

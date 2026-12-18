@@ -22,13 +22,14 @@ type Group struct {
 
 // +fabrica:storage=dedicated
 type GroupSpec struct {
-	// Description    string   `json:"description" yaml:"description"`
+	Description string `json:"description,omitempty" yaml:"description,omitempty" validate:"max=200"`
 
 	// Label is the group label and serves as the resource identifier.
 	//
 	// +fabrica:field:index
 	// +fabrica:field:unique
-	Label          string   `json:"label" yaml:"label"`
+	// +fabrica:field:notnull
+	Label          string   `json:"label" yaml:"label" validate:"required"`
 	ExclusiveGroup string   `json:"exclusiveGroup,omitempty" yaml:"exclusiveGroup,omitempty"`
 	Tags           []string `json:"tags,omitempty" yaml:"tags,omitempty"`
 	Members        Members  `json:"members" yaml:"members"` // List of xnames, required.

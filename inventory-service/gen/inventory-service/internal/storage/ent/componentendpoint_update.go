@@ -130,6 +130,26 @@ func (_u *ComponentEndpointUpdate) SetNillableResourceVersion(v *string) *Compon
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *ComponentEndpointUpdate) SetDescription(v string) *ComponentEndpointUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *ComponentEndpointUpdate) SetNillableDescription(v *string) *ComponentEndpointUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *ComponentEndpointUpdate) ClearDescription() *ComponentEndpointUpdate {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *ComponentEndpointUpdate) SetSpecID(v string) *ComponentEndpointUpdate {
 	_u.mutation.SetSpecID(v)
@@ -141,12 +161,6 @@ func (_u *ComponentEndpointUpdate) SetNillableSpecID(v *string) *ComponentEndpoi
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *ComponentEndpointUpdate) ClearSpecID() *ComponentEndpointUpdate {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -548,6 +562,11 @@ func (_u *ComponentEndpointUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "ComponentEndpoint.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := componentendpoint.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "ComponentEndpoint.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -595,11 +614,14 @@ func (_u *ComponentEndpointUpdate) sqlSave(ctx context.Context) (_node int, err 
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(componentendpoint.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(componentendpoint.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(componentendpoint.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(componentendpoint.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(componentendpoint.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(componentendpoint.FieldType, field.TypeString, value)
@@ -854,6 +876,26 @@ func (_u *ComponentEndpointUpdateOne) SetNillableResourceVersion(v *string) *Com
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *ComponentEndpointUpdateOne) SetDescription(v string) *ComponentEndpointUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *ComponentEndpointUpdateOne) SetNillableDescription(v *string) *ComponentEndpointUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *ComponentEndpointUpdateOne) ClearDescription() *ComponentEndpointUpdateOne {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *ComponentEndpointUpdateOne) SetSpecID(v string) *ComponentEndpointUpdateOne {
 	_u.mutation.SetSpecID(v)
@@ -865,12 +907,6 @@ func (_u *ComponentEndpointUpdateOne) SetNillableSpecID(v *string) *ComponentEnd
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *ComponentEndpointUpdateOne) ClearSpecID() *ComponentEndpointUpdateOne {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -1285,6 +1321,11 @@ func (_u *ComponentEndpointUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "ComponentEndpoint.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := componentendpoint.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "ComponentEndpoint.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -1349,11 +1390,14 @@ func (_u *ComponentEndpointUpdateOne) sqlSave(ctx context.Context) (_node *Compo
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(componentendpoint.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(componentendpoint.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(componentendpoint.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(componentendpoint.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(componentendpoint.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(componentendpoint.FieldType, field.TypeString, value)

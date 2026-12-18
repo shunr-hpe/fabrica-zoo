@@ -94,6 +94,11 @@ func ResourceVersion(v string) predicate.EthernetInterface {
 	return predicate.EthernetInterface(sql.FieldEQ(FieldResourceVersion, v))
 }
 
+// Description applies equality check predicate on the "Description" field. It's identical to DescriptionEQ.
+func Description(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldEQ(FieldDescription, v))
+}
+
 // SpecID applies equality check predicate on the "spec_ID" field. It's identical to SpecIDEQ.
 func SpecID(v string) predicate.EthernetInterface {
 	return predicate.EthernetInterface(sql.FieldEQ(FieldSpecID, v))
@@ -609,6 +614,81 @@ func ResourceVersionContainsFold(v string) predicate.EthernetInterface {
 	return predicate.EthernetInterface(sql.FieldContainsFold(FieldResourceVersion, v))
 }
 
+// DescriptionEQ applies the EQ predicate on the "Description" field.
+func DescriptionEQ(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldEQ(FieldDescription, v))
+}
+
+// DescriptionNEQ applies the NEQ predicate on the "Description" field.
+func DescriptionNEQ(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldNEQ(FieldDescription, v))
+}
+
+// DescriptionIn applies the In predicate on the "Description" field.
+func DescriptionIn(vs ...string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldIn(FieldDescription, vs...))
+}
+
+// DescriptionNotIn applies the NotIn predicate on the "Description" field.
+func DescriptionNotIn(vs ...string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldNotIn(FieldDescription, vs...))
+}
+
+// DescriptionGT applies the GT predicate on the "Description" field.
+func DescriptionGT(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldGT(FieldDescription, v))
+}
+
+// DescriptionGTE applies the GTE predicate on the "Description" field.
+func DescriptionGTE(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldGTE(FieldDescription, v))
+}
+
+// DescriptionLT applies the LT predicate on the "Description" field.
+func DescriptionLT(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldLT(FieldDescription, v))
+}
+
+// DescriptionLTE applies the LTE predicate on the "Description" field.
+func DescriptionLTE(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldLTE(FieldDescription, v))
+}
+
+// DescriptionContains applies the Contains predicate on the "Description" field.
+func DescriptionContains(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldContains(FieldDescription, v))
+}
+
+// DescriptionHasPrefix applies the HasPrefix predicate on the "Description" field.
+func DescriptionHasPrefix(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldHasPrefix(FieldDescription, v))
+}
+
+// DescriptionHasSuffix applies the HasSuffix predicate on the "Description" field.
+func DescriptionHasSuffix(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldHasSuffix(FieldDescription, v))
+}
+
+// DescriptionIsNil applies the IsNil predicate on the "Description" field.
+func DescriptionIsNil() predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldIsNull(FieldDescription))
+}
+
+// DescriptionNotNil applies the NotNil predicate on the "Description" field.
+func DescriptionNotNil() predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldNotNull(FieldDescription))
+}
+
+// DescriptionEqualFold applies the EqualFold predicate on the "Description" field.
+func DescriptionEqualFold(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldEqualFold(FieldDescription, v))
+}
+
+// DescriptionContainsFold applies the ContainsFold predicate on the "Description" field.
+func DescriptionContainsFold(v string) predicate.EthernetInterface {
+	return predicate.EthernetInterface(sql.FieldContainsFold(FieldDescription, v))
+}
+
 // SpecIDEQ applies the EQ predicate on the "spec_ID" field.
 func SpecIDEQ(v string) predicate.EthernetInterface {
 	return predicate.EthernetInterface(sql.FieldEQ(FieldSpecID, v))
@@ -662,16 +742,6 @@ func SpecIDHasPrefix(v string) predicate.EthernetInterface {
 // SpecIDHasSuffix applies the HasSuffix predicate on the "spec_ID" field.
 func SpecIDHasSuffix(v string) predicate.EthernetInterface {
 	return predicate.EthernetInterface(sql.FieldHasSuffix(FieldSpecID, v))
-}
-
-// SpecIDIsNil applies the IsNil predicate on the "spec_ID" field.
-func SpecIDIsNil() predicate.EthernetInterface {
-	return predicate.EthernetInterface(sql.FieldIsNull(FieldSpecID))
-}
-
-// SpecIDNotNil applies the NotNil predicate on the "spec_ID" field.
-func SpecIDNotNil() predicate.EthernetInterface {
-	return predicate.EthernetInterface(sql.FieldNotNull(FieldSpecID))
 }
 
 // SpecIDEqualFold applies the EqualFold predicate on the "spec_ID" field.

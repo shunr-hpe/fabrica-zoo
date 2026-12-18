@@ -130,6 +130,26 @@ func (_u *ComponentUpdate) SetNillableResourceVersion(v *string) *ComponentUpdat
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *ComponentUpdate) SetDescription(v string) *ComponentUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *ComponentUpdate) SetNillableDescription(v *string) *ComponentUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *ComponentUpdate) ClearDescription() *ComponentUpdate {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *ComponentUpdate) SetSpecID(v string) *ComponentUpdate {
 	_u.mutation.SetSpecID(v)
@@ -141,12 +161,6 @@ func (_u *ComponentUpdate) SetNillableSpecID(v *string) *ComponentUpdate {
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *ComponentUpdate) ClearSpecID() *ComponentUpdate {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -478,6 +492,11 @@ func (_u *ComponentUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Component.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := component.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "Component.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -525,11 +544,14 @@ func (_u *ComponentUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(component.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(component.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(component.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(component.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(component.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(component.FieldType, field.TypeString, value)
@@ -735,6 +757,26 @@ func (_u *ComponentUpdateOne) SetNillableResourceVersion(v *string) *ComponentUp
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *ComponentUpdateOne) SetDescription(v string) *ComponentUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *ComponentUpdateOne) SetNillableDescription(v *string) *ComponentUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *ComponentUpdateOne) ClearDescription() *ComponentUpdateOne {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (_u *ComponentUpdateOne) SetSpecID(v string) *ComponentUpdateOne {
 	_u.mutation.SetSpecID(v)
@@ -746,12 +788,6 @@ func (_u *ComponentUpdateOne) SetNillableSpecID(v *string) *ComponentUpdateOne {
 	if v != nil {
 		_u.SetSpecID(*v)
 	}
-	return _u
-}
-
-// ClearSpecID clears the value of the "spec_ID" field.
-func (_u *ComponentUpdateOne) ClearSpecID() *ComponentUpdateOne {
-	_u.mutation.ClearSpecID()
 	return _u
 }
 
@@ -1096,6 +1132,11 @@ func (_u *ComponentUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Component.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.SpecID(); ok {
+		if err := component.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "Component.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -1160,11 +1201,14 @@ func (_u *ComponentUpdateOne) sqlSave(ctx context.Context) (_node *Component, er
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(component.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(component.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(component.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.SpecID(); ok {
 		_spec.SetField(component.FieldSpecID, field.TypeString, value)
-	}
-	if _u.mutation.SpecIDCleared() {
-		_spec.ClearField(component.FieldSpecID, field.TypeString)
 	}
 	if value, ok := _u.mutation.GetType(); ok {
 		_spec.SetField(component.FieldType, field.TypeString, value)

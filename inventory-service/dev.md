@@ -18,9 +18,10 @@ preserved because it came from a different commit.
 The SQLite and PostgreSQL projects were generated and built with this binary
 on Windows using Go 1.27.4 and a session-local C compiler. An isolated SQLite
 startup and native endpoint smoke test passed; PostgreSQL was built but not
-connected to a database. Both outputs are ignored under `build/`; the
-checked-in `gen/` fixture has not yet been replaced. Their local Fabrica module
-replacement is for development only and must be resolved before release.
+connected to a database. Both outputs are ignored under `build/`. The SQLite
+output was regenerated on Windows with the selected binary and promoted to
+`gen/inventory-service`; its relative local Fabrica module replacement is for
+development only and must be resolved before release.
 The selected commit is not available from the public Go module proxy as of
 2026-12-17. Publishing it or selecting a published compatible revision and
 verifying a clean, replacement-free build remain release prerequisites.
@@ -45,6 +46,13 @@ unresolved schema reference before serialization, although the serialized
 document loaded and validated successfully. The HTTP handler serializes the
 document; consumers validating the in-memory Go object should resolve its
 references first.
+
+The promoted SQLite fixture and regenerated PostgreSQL project passed
+`go test ./...` (there are no generated test files). An isolated SQLite
+startup check exercised the seven native collections and Component
+create/patch/get/delete. PostgreSQL was not connected to a database, and
+Linux regeneration was not tested. The previous fixture and build outputs
+were preserved under ignored `build/*-step26-previous` directories.
 
 For Linux generation, build a separate binary from that clean checkout and
 select it explicitly, without replacing an existing binary:
@@ -101,8 +109,16 @@ different binary built from the same checkout:
 
 ```bash
 make generate FABRICA_SRC=/path/to/fabrica \
-  FABRICA=/path/to/fabrica/bin/fabrica-test-1c94e47
+  FABRICA=/path/to/fabrica/bin/fabrica-test-1c94e47 \
+  FABRICA_MODULE_REPLACE=../../../../fabrica
 ```
+
+The relative replacement in this example assumes the `fabrica` and
+`fabrica-zoo` checkouts are siblings. It is relative to each generated project
+directory, and works for both `build/inventory-service` and its promoted
+`gen/inventory-service` copy. Adjust it for other checkout layouts; generation
+checks that it points to `FABRICA_SRC`. Without this option, the generated
+module contains an absolute local path. Neither form is suitable for release.
 
 The selected Fabrica checkout and generated projects require Go 1.27.4.
 Set `GOTOOLCHAIN=go1.27.4` if the installed Go is older: the scaffold's

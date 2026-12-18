@@ -1,6 +1,6 @@
-// Scaffolded by Fabrica v0.4.16-10-gef37439. Safe to customize; not overwritten by generation.
+// Scaffolded by Fabrica v0.4.16-10-g1c94e47. Safe to customize; not overwritten by generation.
 // Template: init/main.go.tmpl
-// Generated: 2026-12-16T14:54:12Z
+// Generated: 2026-12-17T22:38:54Z
 //
 // SPDX-FileCopyrightText: Copyright © 2026 OpenCHAMI a Series of LF Projects, LLC
 //

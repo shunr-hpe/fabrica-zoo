@@ -130,6 +130,26 @@ func (_u *GroupUpdate) SetNillableResourceVersion(v *string) *GroupUpdate {
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *GroupUpdate) SetDescription(v string) *GroupUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *GroupUpdate) SetNillableDescription(v *string) *GroupUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *GroupUpdate) ClearDescription() *GroupUpdate {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetLabel sets the "label" field.
 func (_u *GroupUpdate) SetLabel(v string) *GroupUpdate {
 	_u.mutation.SetLabel(v)
@@ -141,12 +161,6 @@ func (_u *GroupUpdate) SetNillableLabel(v *string) *GroupUpdate {
 	if v != nil {
 		_u.SetLabel(*v)
 	}
-	return _u
-}
-
-// ClearLabel clears the value of the "label" field.
-func (_u *GroupUpdate) ClearLabel() *GroupUpdate {
-	_u.mutation.ClearLabel()
 	return _u
 }
 
@@ -254,6 +268,11 @@ func (_u *GroupUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Group.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.Label(); ok {
+		if err := group.LabelValidator(v); err != nil {
+			return &ValidationError{Name: "label", err: fmt.Errorf(`ent: validator failed for field "Group.label": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -301,11 +320,14 @@ func (_u *GroupUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(group.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(group.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(group.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.Label(); ok {
 		_spec.SetField(group.FieldLabel, field.TypeString, value)
-	}
-	if _u.mutation.LabelCleared() {
-		_spec.ClearField(group.FieldLabel, field.TypeString)
 	}
 	if value, ok := _u.mutation.ExclusiveGroup(); ok {
 		_spec.SetField(group.FieldExclusiveGroup, field.TypeString, value)
@@ -455,6 +477,26 @@ func (_u *GroupUpdateOne) SetNillableResourceVersion(v *string) *GroupUpdateOne 
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *GroupUpdateOne) SetDescription(v string) *GroupUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *GroupUpdateOne) SetNillableDescription(v *string) *GroupUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *GroupUpdateOne) ClearDescription() *GroupUpdateOne {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetLabel sets the "label" field.
 func (_u *GroupUpdateOne) SetLabel(v string) *GroupUpdateOne {
 	_u.mutation.SetLabel(v)
@@ -466,12 +508,6 @@ func (_u *GroupUpdateOne) SetNillableLabel(v *string) *GroupUpdateOne {
 	if v != nil {
 		_u.SetLabel(*v)
 	}
-	return _u
-}
-
-// ClearLabel clears the value of the "label" field.
-func (_u *GroupUpdateOne) ClearLabel() *GroupUpdateOne {
-	_u.mutation.ClearLabel()
 	return _u
 }
 
@@ -592,6 +628,11 @@ func (_u *GroupUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "Group.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.Label(); ok {
+		if err := group.LabelValidator(v); err != nil {
+			return &ValidationError{Name: "label", err: fmt.Errorf(`ent: validator failed for field "Group.label": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -656,11 +697,14 @@ func (_u *GroupUpdateOne) sqlSave(ctx context.Context) (_node *Group, err error)
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(group.FieldResourceVersion, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(group.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(group.FieldDescription, field.TypeString)
+	}
 	if value, ok := _u.mutation.Label(); ok {
 		_spec.SetField(group.FieldLabel, field.TypeString, value)
-	}
-	if _u.mutation.LabelCleared() {
-		_spec.ClearField(group.FieldLabel, field.TypeString)
 	}
 	if value, ok := _u.mutation.ExclusiveGroup(); ok {
 		_spec.SetField(group.FieldExclusiveGroup, field.TypeString, value)

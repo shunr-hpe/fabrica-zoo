@@ -130,6 +130,26 @@ func (_u *ServiceEndpointUpdate) SetNillableResourceVersion(v *string) *ServiceE
 	return _u
 }
 
+// SetDescription sets the "description" field.
+func (_u *ServiceEndpointUpdate) SetDescription(v string) *ServiceEndpointUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *ServiceEndpointUpdate) SetNillableDescription(v *string) *ServiceEndpointUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *ServiceEndpointUpdate) ClearDescription() *ServiceEndpointUpdate {
+	_u.mutation.ClearDescription()
+	return _u
+}
+
 // SetRedfishEndpointID sets the "RedfishEndpointID" field.
 func (_u *ServiceEndpointUpdate) SetRedfishEndpointID(v string) *ServiceEndpointUpdate {
 	_u.mutation.SetRedfishEndpointID(v)
@@ -318,6 +338,16 @@ func (_u *ServiceEndpointUpdate) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "ServiceEndpoint.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.RedfishEndpointID(); ok {
+		if err := serviceendpoint.RedfishEndpointIDValidator(v); err != nil {
+			return &ValidationError{Name: "RedfishEndpointID", err: fmt.Errorf(`ent: validator failed for field "ServiceEndpoint.RedfishEndpointID": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.RedfishType(); ok {
+		if err := serviceendpoint.RedfishTypeValidator(v); err != nil {
+			return &ValidationError{Name: "RedfishType", err: fmt.Errorf(`ent: validator failed for field "ServiceEndpoint.RedfishType": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -364,6 +394,12 @@ func (_u *ServiceEndpointUpdate) sqlSave(ctx context.Context) (_node int, err er
 	}
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(serviceendpoint.FieldResourceVersion, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(serviceendpoint.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(serviceendpoint.FieldDescription, field.TypeString)
 	}
 	if value, ok := _u.mutation.RedfishEndpointID(); ok {
 		_spec.SetField(serviceendpoint.FieldRedfishEndpointID, field.TypeString, value)
@@ -524,6 +560,26 @@ func (_u *ServiceEndpointUpdateOne) SetNillableResourceVersion(v *string) *Servi
 	if v != nil {
 		_u.SetResourceVersion(*v)
 	}
+	return _u
+}
+
+// SetDescription sets the "description" field.
+func (_u *ServiceEndpointUpdateOne) SetDescription(v string) *ServiceEndpointUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
+}
+
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_u *ServiceEndpointUpdateOne) SetNillableDescription(v *string) *ServiceEndpointUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
+	}
+	return _u
+}
+
+// ClearDescription clears the value of the "description" field.
+func (_u *ServiceEndpointUpdateOne) ClearDescription() *ServiceEndpointUpdateOne {
+	_u.mutation.ClearDescription()
 	return _u
 }
 
@@ -728,6 +784,16 @@ func (_u *ServiceEndpointUpdateOne) check() error {
 			return &ValidationError{Name: "name", err: fmt.Errorf(`ent: validator failed for field "ServiceEndpoint.name": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.RedfishEndpointID(); ok {
+		if err := serviceendpoint.RedfishEndpointIDValidator(v); err != nil {
+			return &ValidationError{Name: "RedfishEndpointID", err: fmt.Errorf(`ent: validator failed for field "ServiceEndpoint.RedfishEndpointID": %w`, err)}
+		}
+	}
+	if v, ok := _u.mutation.RedfishType(); ok {
+		if err := serviceendpoint.RedfishTypeValidator(v); err != nil {
+			return &ValidationError{Name: "RedfishType", err: fmt.Errorf(`ent: validator failed for field "ServiceEndpoint.RedfishType": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -791,6 +857,12 @@ func (_u *ServiceEndpointUpdateOne) sqlSave(ctx context.Context) (_node *Service
 	}
 	if value, ok := _u.mutation.ResourceVersion(); ok {
 		_spec.SetField(serviceendpoint.FieldResourceVersion, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.Description(); ok {
+		_spec.SetField(serviceendpoint.FieldDescription, field.TypeString, value)
+	}
+	if _u.mutation.DescriptionCleared() {
+		_spec.ClearField(serviceendpoint.FieldDescription, field.TypeString)
 	}
 	if value, ok := _u.mutation.RedfishEndpointID(); ok {
 		_spec.SetField(serviceendpoint.FieldRedfishEndpointID, field.TypeString, value)

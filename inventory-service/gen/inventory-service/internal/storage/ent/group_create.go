@@ -131,17 +131,23 @@ func (_c *GroupCreate) SetNillableResourceVersion(v *string) *GroupCreate {
 	return _c
 }
 
-// SetLabel sets the "label" field.
-func (_c *GroupCreate) SetLabel(v string) *GroupCreate {
-	_c.mutation.SetLabel(v)
+// SetDescription sets the "description" field.
+func (_c *GroupCreate) SetDescription(v string) *GroupCreate {
+	_c.mutation.SetDescription(v)
 	return _c
 }
 
-// SetNillableLabel sets the "label" field if the given value is not nil.
-func (_c *GroupCreate) SetNillableLabel(v *string) *GroupCreate {
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_c *GroupCreate) SetNillableDescription(v *string) *GroupCreate {
 	if v != nil {
-		_c.SetLabel(*v)
+		_c.SetDescription(*v)
 	}
+	return _c
+}
+
+// SetLabel sets the "label" field.
+func (_c *GroupCreate) SetLabel(v string) *GroupCreate {
+	_c.mutation.SetLabel(v)
 	return _c
 }
 
@@ -265,6 +271,14 @@ func (_c *GroupCreate) check() error {
 	if _, ok := _c.mutation.ResourceVersion(); !ok {
 		return &ValidationError{Name: "resource_version", err: errors.New(`ent: missing required field "Group.resource_version"`)}
 	}
+	if _, ok := _c.mutation.Label(); !ok {
+		return &ValidationError{Name: "label", err: errors.New(`ent: missing required field "Group.label"`)}
+	}
+	if v, ok := _c.mutation.Label(); ok {
+		if err := group.LabelValidator(v); err != nil {
+			return &ValidationError{Name: "label", err: fmt.Errorf(`ent: validator failed for field "Group.label": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -326,6 +340,10 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.ResourceVersion(); ok {
 		_spec.SetField(group.FieldResourceVersion, field.TypeString, value)
 		_node.ResourceVersion = value
+	}
+	if value, ok := _c.mutation.Description(); ok {
+		_spec.SetField(group.FieldDescription, field.TypeString, value)
+		_node.Description = value
 	}
 	if value, ok := _c.mutation.Label(); ok {
 		_spec.SetField(group.FieldLabel, field.TypeString, value)

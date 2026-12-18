@@ -12,17 +12,18 @@
 //
 // Example:
 //
-//	func registerCustomOpenAPIPaths(spec *openapi3.T) {
-//	    metaDataOp := openapi3.NewOperation()
-//	    metaDataOp.OperationID = "getMetaData"
-//	    metaDataOp.Summary = "Cloud-init meta-data endpoint"
-//	    metaDataOp.Tags = []string{"cloud-init"}
-//	    metaDataOp.Responses = openapi3.NewResponses()
-//	    metaDataOp.Responses.Set("200", &openapi3.ResponseRef{
-//	        Value: openapi3.NewResponse().WithDescription("YAML metadata for the requesting node"),
-//	    })
-//	    spec.Paths.Set("/meta-data", &openapi3.PathItem{Get: metaDataOp})
-//	}
+//   func registerCustomOpenAPIPaths(spec *openapi3.T) {
+//       metaDataOp := openapi3.NewOperation()
+//       metaDataOp.OperationID = "getMetaData"
+//       metaDataOp.Summary = "Cloud-init meta-data endpoint"
+//       metaDataOp.Tags = []string{"cloud-init"}
+//       metaDataOp.Responses = openapi3.NewResponses()
+//       metaDataOp.Responses.Set("200", &openapi3.ResponseRef{
+//           Value: openapi3.NewResponse().WithDescription("YAML metadata for the requesting node"),
+//       })
+//       spec.Paths.Set("/meta-data", &openapi3.PathItem{Get: metaDataOp})
+//   }
+//
 package main
 
 import "github.com/getkin/kin-openapi/openapi3"

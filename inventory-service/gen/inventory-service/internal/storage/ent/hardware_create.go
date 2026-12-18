@@ -131,17 +131,23 @@ func (_c *HardwareCreate) SetNillableResourceVersion(v *string) *HardwareCreate 
 	return _c
 }
 
-// SetSpecID sets the "spec_ID" field.
-func (_c *HardwareCreate) SetSpecID(v string) *HardwareCreate {
-	_c.mutation.SetSpecID(v)
+// SetDescription sets the "description" field.
+func (_c *HardwareCreate) SetDescription(v string) *HardwareCreate {
+	_c.mutation.SetDescription(v)
 	return _c
 }
 
-// SetNillableSpecID sets the "spec_ID" field if the given value is not nil.
-func (_c *HardwareCreate) SetNillableSpecID(v *string) *HardwareCreate {
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_c *HardwareCreate) SetNillableDescription(v *string) *HardwareCreate {
 	if v != nil {
-		_c.SetSpecID(*v)
+		_c.SetDescription(*v)
 	}
+	return _c
+}
+
+// SetSpecID sets the "spec_ID" field.
+func (_c *HardwareCreate) SetSpecID(v string) *HardwareCreate {
+	_c.mutation.SetSpecID(v)
 	return _c
 }
 
@@ -439,6 +445,14 @@ func (_c *HardwareCreate) check() error {
 	if _, ok := _c.mutation.ResourceVersion(); !ok {
 		return &ValidationError{Name: "resource_version", err: errors.New(`ent: missing required field "Hardware.resource_version"`)}
 	}
+	if _, ok := _c.mutation.SpecID(); !ok {
+		return &ValidationError{Name: "spec_ID", err: errors.New(`ent: missing required field "Hardware.spec_ID"`)}
+	}
+	if v, ok := _c.mutation.SpecID(); ok {
+		if err := hardware.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "Hardware.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -500,6 +514,10 @@ func (_c *HardwareCreate) createSpec() (*Hardware, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.ResourceVersion(); ok {
 		_spec.SetField(hardware.FieldResourceVersion, field.TypeString, value)
 		_node.ResourceVersion = value
+	}
+	if value, ok := _c.mutation.Description(); ok {
+		_spec.SetField(hardware.FieldDescription, field.TypeString, value)
+		_node.Description = value
 	}
 	if value, ok := _c.mutation.SpecID(); ok {
 		_spec.SetField(hardware.FieldSpecID, field.TypeString, value)

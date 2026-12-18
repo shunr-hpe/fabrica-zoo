@@ -76,6 +76,10 @@ func init() {
 	componentDescResourceVersion := componentFields[8].Descriptor()
 	// component.DefaultResourceVersion holds the default value on creation for the resource_version field.
 	component.DefaultResourceVersion = componentDescResourceVersion.Default.(string)
+	// componentDescSpecID is the schema descriptor for spec_ID field.
+	componentDescSpecID := componentFields[10].Descriptor()
+	// component.SpecIDValidator is a validator for the "spec_ID" field. It is called by the builders before save.
+	component.SpecIDValidator = componentDescSpecID.Validators[0].(func(string) error)
 	componentendpointFields := schema.ComponentEndpoint{}.Fields()
 	_ = componentendpointFields
 	// componentendpointDescUID is the schema descriptor for uid field.
@@ -110,6 +114,10 @@ func init() {
 	componentendpointDescResourceVersion := componentendpointFields[8].Descriptor()
 	// componentendpoint.DefaultResourceVersion holds the default value on creation for the resource_version field.
 	componentendpoint.DefaultResourceVersion = componentendpointDescResourceVersion.Default.(string)
+	// componentendpointDescSpecID is the schema descriptor for spec_ID field.
+	componentendpointDescSpecID := componentendpointFields[10].Descriptor()
+	// componentendpoint.SpecIDValidator is a validator for the "spec_ID" field. It is called by the builders before save.
+	componentendpoint.SpecIDValidator = componentendpointDescSpecID.Validators[0].(func(string) error)
 	ethernetinterfaceFields := schema.EthernetInterface{}.Fields()
 	_ = ethernetinterfaceFields
 	// ethernetinterfaceDescUID is the schema descriptor for uid field.
@@ -144,6 +152,10 @@ func init() {
 	ethernetinterfaceDescResourceVersion := ethernetinterfaceFields[8].Descriptor()
 	// ethernetinterface.DefaultResourceVersion holds the default value on creation for the resource_version field.
 	ethernetinterface.DefaultResourceVersion = ethernetinterfaceDescResourceVersion.Default.(string)
+	// ethernetinterfaceDescSpecID is the schema descriptor for spec_ID field.
+	ethernetinterfaceDescSpecID := ethernetinterfaceFields[10].Descriptor()
+	// ethernetinterface.SpecIDValidator is a validator for the "spec_ID" field. It is called by the builders before save.
+	ethernetinterface.SpecIDValidator = ethernetinterfaceDescSpecID.Validators[0].(func(string) error)
 	groupFields := schema.Group{}.Fields()
 	_ = groupFields
 	// groupDescUID is the schema descriptor for uid field.
@@ -178,6 +190,10 @@ func init() {
 	groupDescResourceVersion := groupFields[8].Descriptor()
 	// group.DefaultResourceVersion holds the default value on creation for the resource_version field.
 	group.DefaultResourceVersion = groupDescResourceVersion.Default.(string)
+	// groupDescLabel is the schema descriptor for label field.
+	groupDescLabel := groupFields[10].Descriptor()
+	// group.LabelValidator is a validator for the "label" field. It is called by the builders before save.
+	group.LabelValidator = groupDescLabel.Validators[0].(func(string) error)
 	hardwareFields := schema.Hardware{}.Fields()
 	_ = hardwareFields
 	// hardwareDescUID is the schema descriptor for uid field.
@@ -212,6 +228,10 @@ func init() {
 	hardwareDescResourceVersion := hardwareFields[8].Descriptor()
 	// hardware.DefaultResourceVersion holds the default value on creation for the resource_version field.
 	hardware.DefaultResourceVersion = hardwareDescResourceVersion.Default.(string)
+	// hardwareDescSpecID is the schema descriptor for spec_ID field.
+	hardwareDescSpecID := hardwareFields[10].Descriptor()
+	// hardware.SpecIDValidator is a validator for the "spec_ID" field. It is called by the builders before save.
+	hardware.SpecIDValidator = hardwareDescSpecID.Validators[0].(func(string) error)
 	labelFields := schema.Label{}.Fields()
 	_ = labelFields
 	// labelDescKey is the schema descriptor for key field.
@@ -270,6 +290,10 @@ func init() {
 	redfishendpointDescResourceVersion := redfishendpointFields[8].Descriptor()
 	// redfishendpoint.DefaultResourceVersion holds the default value on creation for the resource_version field.
 	redfishendpoint.DefaultResourceVersion = redfishendpointDescResourceVersion.Default.(string)
+	// redfishendpointDescSpecID is the schema descriptor for spec_ID field.
+	redfishendpointDescSpecID := redfishendpointFields[10].Descriptor()
+	// redfishendpoint.SpecIDValidator is a validator for the "spec_ID" field. It is called by the builders before save.
+	redfishendpoint.SpecIDValidator = redfishendpointDescSpecID.Validators[0].(func(string) error)
 	resourceFields := schema.Resource{}.Fields()
 	_ = resourceFields
 	// resourceDescUID is the schema descriptor for uid field.
@@ -354,4 +378,12 @@ func init() {
 	serviceendpointDescResourceVersion := serviceendpointFields[8].Descriptor()
 	// serviceendpoint.DefaultResourceVersion holds the default value on creation for the resource_version field.
 	serviceendpoint.DefaultResourceVersion = serviceendpointDescResourceVersion.Default.(string)
+	// serviceendpointDescRedfishEndpointID is the schema descriptor for RedfishEndpointID field.
+	serviceendpointDescRedfishEndpointID := serviceendpointFields[10].Descriptor()
+	// serviceendpoint.RedfishEndpointIDValidator is a validator for the "RedfishEndpointID" field. It is called by the builders before save.
+	serviceendpoint.RedfishEndpointIDValidator = serviceendpointDescRedfishEndpointID.Validators[0].(func(string) error)
+	// serviceendpointDescRedfishType is the schema descriptor for RedfishType field.
+	serviceendpointDescRedfishType := serviceendpointFields[11].Descriptor()
+	// serviceendpoint.RedfishTypeValidator is a validator for the "RedfishType" field. It is called by the builders before save.
+	serviceendpoint.RedfishTypeValidator = serviceendpointDescRedfishType.Validators[0].(func(string) error)
 }

@@ -131,17 +131,23 @@ func (_c *RedfishEndpointCreate) SetNillableResourceVersion(v *string) *RedfishE
 	return _c
 }
 
-// SetSpecID sets the "spec_ID" field.
-func (_c *RedfishEndpointCreate) SetSpecID(v string) *RedfishEndpointCreate {
-	_c.mutation.SetSpecID(v)
+// SetDescription sets the "description" field.
+func (_c *RedfishEndpointCreate) SetDescription(v string) *RedfishEndpointCreate {
+	_c.mutation.SetDescription(v)
 	return _c
 }
 
-// SetNillableSpecID sets the "spec_ID" field if the given value is not nil.
-func (_c *RedfishEndpointCreate) SetNillableSpecID(v *string) *RedfishEndpointCreate {
+// SetNillableDescription sets the "description" field if the given value is not nil.
+func (_c *RedfishEndpointCreate) SetNillableDescription(v *string) *RedfishEndpointCreate {
 	if v != nil {
-		_c.SetSpecID(*v)
+		_c.SetDescription(*v)
 	}
+	return _c
+}
+
+// SetSpecID sets the "spec_ID" field.
+func (_c *RedfishEndpointCreate) SetSpecID(v string) *RedfishEndpointCreate {
+	_c.mutation.SetSpecID(v)
 	return _c
 }
 
@@ -455,6 +461,14 @@ func (_c *RedfishEndpointCreate) check() error {
 	if _, ok := _c.mutation.ResourceVersion(); !ok {
 		return &ValidationError{Name: "resource_version", err: errors.New(`ent: missing required field "RedfishEndpoint.resource_version"`)}
 	}
+	if _, ok := _c.mutation.SpecID(); !ok {
+		return &ValidationError{Name: "spec_ID", err: errors.New(`ent: missing required field "RedfishEndpoint.spec_ID"`)}
+	}
+	if v, ok := _c.mutation.SpecID(); ok {
+		if err := redfishendpoint.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "RedfishEndpoint.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -516,6 +530,10 @@ func (_c *RedfishEndpointCreate) createSpec() (*RedfishEndpoint, *sqlgraph.Creat
 	if value, ok := _c.mutation.ResourceVersion(); ok {
 		_spec.SetField(redfishendpoint.FieldResourceVersion, field.TypeString, value)
 		_node.ResourceVersion = value
+	}
+	if value, ok := _c.mutation.Description(); ok {
+		_spec.SetField(redfishendpoint.FieldDescription, field.TypeString, value)
+		_node.Description = value
 	}
 	if value, ok := _c.mutation.SpecID(); ok {
 		_spec.SetField(redfishendpoint.FieldSpecID, field.TypeString, value)

@@ -37,6 +37,8 @@ type ComponentEndpoint struct {
 	UpdatedAt time.Time `json:"updated_at,omitempty"`
 	// Resource version for ETags
 	ResourceVersion string `json:"resource_version,omitempty"`
+	// Description
+	Description string `json:"description,omitempty"`
 	// ID
 	SpecID string `json:"spec_ID,omitempty"`
 	// Type
@@ -89,7 +91,7 @@ func (*ComponentEndpoint) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullBool)
 		case componentendpoint.FieldID:
 			values[i] = new(sql.NullInt64)
-		case componentendpoint.FieldUID, componentendpoint.FieldName, componentendpoint.FieldNamespace, componentendpoint.FieldAPIVersion, componentendpoint.FieldKind, componentendpoint.FieldResourceVersion, componentendpoint.FieldSpecID, componentendpoint.FieldType, componentendpoint.FieldDomain, componentendpoint.FieldFQDN, componentendpoint.FieldRedfishType, componentendpoint.FieldRedfishSubtype, componentendpoint.FieldMACAddr, componentendpoint.FieldUUID, componentendpoint.FieldOdataID, componentendpoint.FieldRedfishEndpointID, componentendpoint.FieldRedfishEndpointFQDN, componentendpoint.FieldRedfishURL, componentendpoint.FieldComponentEndpointType:
+		case componentendpoint.FieldUID, componentendpoint.FieldName, componentendpoint.FieldNamespace, componentendpoint.FieldAPIVersion, componentendpoint.FieldKind, componentendpoint.FieldResourceVersion, componentendpoint.FieldDescription, componentendpoint.FieldSpecID, componentendpoint.FieldType, componentendpoint.FieldDomain, componentendpoint.FieldFQDN, componentendpoint.FieldRedfishType, componentendpoint.FieldRedfishSubtype, componentendpoint.FieldMACAddr, componentendpoint.FieldUUID, componentendpoint.FieldOdataID, componentendpoint.FieldRedfishEndpointID, componentendpoint.FieldRedfishEndpointFQDN, componentendpoint.FieldRedfishURL, componentendpoint.FieldComponentEndpointType:
 			values[i] = new(sql.NullString)
 		case componentendpoint.FieldCreatedAt, componentendpoint.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
@@ -169,6 +171,12 @@ func (_m *ComponentEndpoint) assignValues(columns []string, values []any) error 
 				return fmt.Errorf("unexpected type %T for field resource_version", values[i])
 			} else if value.Valid {
 				_m.ResourceVersion = value.String
+			}
+		case componentendpoint.FieldDescription:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field description", values[i])
+			} else if value.Valid {
+				_m.Description = value.String
 			}
 		case componentendpoint.FieldSpecID:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -356,6 +364,9 @@ func (_m *ComponentEndpoint) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("resource_version=")
 	builder.WriteString(_m.ResourceVersion)
+	builder.WriteString(", ")
+	builder.WriteString("description=")
+	builder.WriteString(_m.Description)
 	builder.WriteString(", ")
 	builder.WriteString("spec_ID=")
 	builder.WriteString(_m.SpecID)

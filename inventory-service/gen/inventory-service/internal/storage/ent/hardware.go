@@ -37,6 +37,8 @@ type Hardware struct {
 	UpdatedAt time.Time `json:"updated_at,omitempty"`
 	// Resource version for ETags
 	ResourceVersion string `json:"resource_version,omitempty"`
+	// Description
+	Description string `json:"description,omitempty"`
 	// ID
 	SpecID string `json:"spec_ID,omitempty"`
 	// Type
@@ -107,7 +109,7 @@ func (*Hardware) scanValues(columns []string) ([]any, error) {
 			values[i] = new([]byte)
 		case hardware.FieldID, hardware.FieldOrdinal:
 			values[i] = new(sql.NullInt64)
-		case hardware.FieldUID, hardware.FieldName, hardware.FieldNamespace, hardware.FieldAPIVersion, hardware.FieldKind, hardware.FieldResourceVersion, hardware.FieldSpecID, hardware.FieldType, hardware.FieldStatus, hardware.FieldHWInventoryByLocationType:
+		case hardware.FieldUID, hardware.FieldName, hardware.FieldNamespace, hardware.FieldAPIVersion, hardware.FieldKind, hardware.FieldResourceVersion, hardware.FieldDescription, hardware.FieldSpecID, hardware.FieldType, hardware.FieldStatus, hardware.FieldHWInventoryByLocationType:
 			values[i] = new(sql.NullString)
 		case hardware.FieldCreatedAt, hardware.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
@@ -187,6 +189,12 @@ func (_m *Hardware) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field resource_version", values[i])
 			} else if value.Valid {
 				_m.ResourceVersion = value.String
+			}
+		case hardware.FieldDescription:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field description", values[i])
+			} else if value.Valid {
+				_m.Description = value.String
 			}
 		case hardware.FieldSpecID:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -472,6 +480,9 @@ func (_m *Hardware) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("resource_version=")
 	builder.WriteString(_m.ResourceVersion)
+	builder.WriteString(", ")
+	builder.WriteString("description=")
+	builder.WriteString(_m.Description)
 	builder.WriteString(", ")
 	builder.WriteString("spec_ID=")
 	builder.WriteString(_m.SpecID)

@@ -31,6 +31,8 @@ const (
 	FieldUpdatedAt = "updated_at"
 	// FieldResourceVersion holds the string denoting the resource_version field in the database.
 	FieldResourceVersion = "resource_version"
+	// FieldDescription holds the string denoting the description field in the database.
+	FieldDescription = "description"
 	// FieldRedfishEndpointID holds the string denoting the redfishendpointid field in the database.
 	FieldRedfishEndpointID = "redfish_endpoint_id"
 	// FieldRedfishType holds the string denoting the redfishtype field in the database.
@@ -63,6 +65,7 @@ var Columns = []string{
 	FieldCreatedAt,
 	FieldUpdatedAt,
 	FieldResourceVersion,
+	FieldDescription,
 	FieldRedfishEndpointID,
 	FieldRedfishType,
 	FieldRedfishSubtype,
@@ -102,6 +105,10 @@ var (
 	UpdateDefaultUpdatedAt func() time.Time
 	// DefaultResourceVersion holds the default value on creation for the "resource_version" field.
 	DefaultResourceVersion string
+	// RedfishEndpointIDValidator is a validator for the "RedfishEndpointID" field. It is called by the builders before save.
+	RedfishEndpointIDValidator func(string) error
+	// RedfishTypeValidator is a validator for the "RedfishType" field. It is called by the builders before save.
+	RedfishTypeValidator func(string) error
 )
 
 // OrderOption defines the ordering options for the ServiceEndpoint queries.
@@ -150,6 +157,11 @@ func ByUpdatedAt(opts ...sql.OrderTermOption) OrderOption {
 // ByResourceVersion orders the results by the resource_version field.
 func ByResourceVersion(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldResourceVersion, opts...).ToFunc()
+}
+
+// ByDescription orders the results by the description field.
+func ByDescription(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldDescription, opts...).ToFunc()
 }
 
 // ByRedfishEndpointID orders the results by the RedfishEndpointID field.

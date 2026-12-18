@@ -131,17 +131,23 @@ func (_c *EthernetInterfaceCreate) SetNillableResourceVersion(v *string) *Ethern
 	return _c
 }
 
-// SetSpecID sets the "spec_ID" field.
-func (_c *EthernetInterfaceCreate) SetSpecID(v string) *EthernetInterfaceCreate {
-	_c.mutation.SetSpecID(v)
+// SetDescription sets the "Description" field.
+func (_c *EthernetInterfaceCreate) SetDescription(v string) *EthernetInterfaceCreate {
+	_c.mutation.SetDescription(v)
 	return _c
 }
 
-// SetNillableSpecID sets the "spec_ID" field if the given value is not nil.
-func (_c *EthernetInterfaceCreate) SetNillableSpecID(v *string) *EthernetInterfaceCreate {
+// SetNillableDescription sets the "Description" field if the given value is not nil.
+func (_c *EthernetInterfaceCreate) SetNillableDescription(v *string) *EthernetInterfaceCreate {
 	if v != nil {
-		_c.SetSpecID(*v)
+		_c.SetDescription(*v)
 	}
+	return _c
+}
+
+// SetSpecID sets the "spec_ID" field.
+func (_c *EthernetInterfaceCreate) SetSpecID(v string) *EthernetInterfaceCreate {
+	_c.mutation.SetSpecID(v)
 	return _c
 }
 
@@ -301,6 +307,14 @@ func (_c *EthernetInterfaceCreate) check() error {
 	if _, ok := _c.mutation.ResourceVersion(); !ok {
 		return &ValidationError{Name: "resource_version", err: errors.New(`ent: missing required field "EthernetInterface.resource_version"`)}
 	}
+	if _, ok := _c.mutation.SpecID(); !ok {
+		return &ValidationError{Name: "spec_ID", err: errors.New(`ent: missing required field "EthernetInterface.spec_ID"`)}
+	}
+	if v, ok := _c.mutation.SpecID(); ok {
+		if err := ethernetinterface.SpecIDValidator(v); err != nil {
+			return &ValidationError{Name: "spec_ID", err: fmt.Errorf(`ent: validator failed for field "EthernetInterface.spec_ID": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -362,6 +376,10 @@ func (_c *EthernetInterfaceCreate) createSpec() (*EthernetInterface, *sqlgraph.C
 	if value, ok := _c.mutation.ResourceVersion(); ok {
 		_spec.SetField(ethernetinterface.FieldResourceVersion, field.TypeString, value)
 		_node.ResourceVersion = value
+	}
+	if value, ok := _c.mutation.Description(); ok {
+		_spec.SetField(ethernetinterface.FieldDescription, field.TypeString, value)
+		_node.Description = value
 	}
 	if value, ok := _c.mutation.SpecID(); ok {
 		_spec.SetField(ethernetinterface.FieldSpecID, field.TypeString, value)

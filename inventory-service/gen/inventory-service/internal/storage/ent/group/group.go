@@ -31,6 +31,8 @@ const (
 	FieldUpdatedAt = "updated_at"
 	// FieldResourceVersion holds the string denoting the resource_version field in the database.
 	FieldResourceVersion = "resource_version"
+	// FieldDescription holds the string denoting the description field in the database.
+	FieldDescription = "description"
 	// FieldLabel holds the string denoting the label field in the database.
 	FieldLabel = "label"
 	// FieldExclusiveGroup holds the string denoting the exclusivegroup field in the database.
@@ -55,6 +57,7 @@ var Columns = []string{
 	FieldCreatedAt,
 	FieldUpdatedAt,
 	FieldResourceVersion,
+	FieldDescription,
 	FieldLabel,
 	FieldExclusiveGroup,
 	FieldTags,
@@ -90,6 +93,8 @@ var (
 	UpdateDefaultUpdatedAt func() time.Time
 	// DefaultResourceVersion holds the default value on creation for the "resource_version" field.
 	DefaultResourceVersion string
+	// LabelValidator is a validator for the "label" field. It is called by the builders before save.
+	LabelValidator func(string) error
 )
 
 // OrderOption defines the ordering options for the Group queries.
@@ -138,6 +143,11 @@ func ByUpdatedAt(opts ...sql.OrderTermOption) OrderOption {
 // ByResourceVersion orders the results by the resource_version field.
 func ByResourceVersion(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldResourceVersion, opts...).ToFunc()
+}
+
+// ByDescription orders the results by the description field.
+func ByDescription(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldDescription, opts...).ToFunc()
 }
 
 // ByLabel orders the results by the label field.

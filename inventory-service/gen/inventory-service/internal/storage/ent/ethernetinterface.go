@@ -37,6 +37,8 @@ type EthernetInterface struct {
 	UpdatedAt time.Time `json:"updated_at,omitempty"`
 	// Resource version for ETags
 	ResourceVersion string `json:"resource_version,omitempty"`
+	// Description
+	Description string `json:"Description,omitempty"`
 	// ID
 	SpecID string `json:"spec_ID,omitempty"`
 	// MACAddr
@@ -61,7 +63,7 @@ func (*EthernetInterface) scanValues(columns []string) ([]any, error) {
 			values[i] = new([]byte)
 		case ethernetinterface.FieldID:
 			values[i] = new(sql.NullInt64)
-		case ethernetinterface.FieldUID, ethernetinterface.FieldName, ethernetinterface.FieldNamespace, ethernetinterface.FieldAPIVersion, ethernetinterface.FieldKind, ethernetinterface.FieldResourceVersion, ethernetinterface.FieldSpecID, ethernetinterface.FieldMACAddress, ethernetinterface.FieldLastUpdate, ethernetinterface.FieldComponentID, ethernetinterface.FieldType:
+		case ethernetinterface.FieldUID, ethernetinterface.FieldName, ethernetinterface.FieldNamespace, ethernetinterface.FieldAPIVersion, ethernetinterface.FieldKind, ethernetinterface.FieldResourceVersion, ethernetinterface.FieldDescription, ethernetinterface.FieldSpecID, ethernetinterface.FieldMACAddress, ethernetinterface.FieldLastUpdate, ethernetinterface.FieldComponentID, ethernetinterface.FieldType:
 			values[i] = new(sql.NullString)
 		case ethernetinterface.FieldCreatedAt, ethernetinterface.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
@@ -141,6 +143,12 @@ func (_m *EthernetInterface) assignValues(columns []string, values []any) error 
 				return fmt.Errorf("unexpected type %T for field resource_version", values[i])
 			} else if value.Valid {
 				_m.ResourceVersion = value.String
+			}
+		case ethernetinterface.FieldDescription:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field Description", values[i])
+			} else if value.Valid {
+				_m.Description = value.String
 			}
 		case ethernetinterface.FieldSpecID:
 			if value, ok := values[i].(*sql.NullString); !ok {
@@ -242,6 +250,9 @@ func (_m *EthernetInterface) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("resource_version=")
 	builder.WriteString(_m.ResourceVersion)
+	builder.WriteString(", ")
+	builder.WriteString("Description=")
+	builder.WriteString(_m.Description)
 	builder.WriteString(", ")
 	builder.WriteString("spec_ID=")
 	builder.WriteString(_m.SpecID)

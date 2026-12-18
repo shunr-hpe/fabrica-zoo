@@ -31,6 +31,8 @@ const (
 	FieldUpdatedAt = "updated_at"
 	// FieldResourceVersion holds the string denoting the resource_version field in the database.
 	FieldResourceVersion = "resource_version"
+	// FieldDescription holds the string denoting the description field in the database.
+	FieldDescription = "description"
 	// FieldSpecID holds the string denoting the spec_id field in the database.
 	FieldSpecID = "spec_id"
 	// FieldMACAddress holds the string denoting the macaddress field in the database.
@@ -59,6 +61,7 @@ var Columns = []string{
 	FieldCreatedAt,
 	FieldUpdatedAt,
 	FieldResourceVersion,
+	FieldDescription,
 	FieldSpecID,
 	FieldMACAddress,
 	FieldLastUpdate,
@@ -96,6 +99,8 @@ var (
 	UpdateDefaultUpdatedAt func() time.Time
 	// DefaultResourceVersion holds the default value on creation for the "resource_version" field.
 	DefaultResourceVersion string
+	// SpecIDValidator is a validator for the "spec_ID" field. It is called by the builders before save.
+	SpecIDValidator func(string) error
 )
 
 // OrderOption defines the ordering options for the EthernetInterface queries.
@@ -144,6 +149,11 @@ func ByUpdatedAt(opts ...sql.OrderTermOption) OrderOption {
 // ByResourceVersion orders the results by the resource_version field.
 func ByResourceVersion(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldResourceVersion, opts...).ToFunc()
+}
+
+// ByDescription orders the results by the Description field.
+func ByDescription(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldDescription, opts...).ToFunc()
 }
 
 // BySpecID orders the results by the spec_ID field.

@@ -22,13 +22,14 @@ type EthernetInterface struct {
 
 // +fabrica:storage=dedicated
 type EthernetInterfaceSpec struct {
-	// Description            string              `json:"Description" yaml:"Description"`
+	Description string `json:"Description,omitempty" yaml:"Description,omitempty" validate:"max=200"`
 
 	// ID is the ethernet interface identifier and serves as the resource identifier.
 	//
 	// +fabrica:field:index
 	// +fabrica:field:unique
-	ID          string      `json:"ID" yaml:"ID"`
+	// +fabrica:field:notnull
+	ID          string      `json:"ID" yaml:"ID" validate:"required"`
 	MACAddr     string      `json:"MACAddress" yaml:"MACAddress"`
 	LastUpdate  string      `json:"LastUpdate" yaml:"LastUpdate"`
 	CompID      string      `json:"ComponentID" yaml:"ComponentID"`

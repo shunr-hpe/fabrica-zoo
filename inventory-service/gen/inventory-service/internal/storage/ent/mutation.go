@@ -509,6 +509,7 @@ type ComponentMutation struct {
 	created_at           *time.Time
 	updated_at           *time.Time
 	resource_version     *string
+	description          *string
 	spec_ID              *string
 	_Type                *string
 	_State               *string
@@ -994,6 +995,55 @@ func (m *ComponentMutation) ResetResourceVersion() {
 	m.resource_version = nil
 }
 
+// SetDescription sets the "description" field.
+func (m *ComponentMutation) SetDescription(s string) {
+	m.description = &s
+}
+
+// Description returns the value of the "description" field in the mutation.
+func (m *ComponentMutation) Description() (r string, exists bool) {
+	v := m.description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "description" field's value of the Component entity.
+// If the Component object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *ComponentMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "description" field.
+func (m *ComponentMutation) ClearDescription() {
+	m.description = nil
+	m.clearedFields[component.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "description" field was cleared in this mutation.
+func (m *ComponentMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[component.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "description" field.
+func (m *ComponentMutation) ResetDescription() {
+	m.description = nil
+	delete(m.clearedFields, component.FieldDescription)
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (m *ComponentMutation) SetSpecID(s string) {
 	m.spec_ID = &s
@@ -1025,22 +1075,9 @@ func (m *ComponentMutation) OldSpecID(ctx context.Context) (v string, err error)
 	return oldValue.SpecID, nil
 }
 
-// ClearSpecID clears the value of the "spec_ID" field.
-func (m *ComponentMutation) ClearSpecID() {
-	m.spec_ID = nil
-	m.clearedFields[component.FieldSpecID] = struct{}{}
-}
-
-// SpecIDCleared returns if the "spec_ID" field was cleared in this mutation.
-func (m *ComponentMutation) SpecIDCleared() bool {
-	_, ok := m.clearedFields[component.FieldSpecID]
-	return ok
-}
-
 // ResetSpecID resets all changes to the "spec_ID" field.
 func (m *ComponentMutation) ResetSpecID() {
 	m.spec_ID = nil
-	delete(m.clearedFields, component.FieldSpecID)
 }
 
 // SetType sets the "Type" field.
@@ -1763,7 +1800,7 @@ func (m *ComponentMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *ComponentMutation) Fields() []string {
-	fields := make([]string, 0, 24)
+	fields := make([]string, 0, 25)
 	if m.uid != nil {
 		fields = append(fields, component.FieldUID)
 	}
@@ -1790,6 +1827,9 @@ func (m *ComponentMutation) Fields() []string {
 	}
 	if m.resource_version != nil {
 		fields = append(fields, component.FieldResourceVersion)
+	}
+	if m.description != nil {
+		fields = append(fields, component.FieldDescription)
 	}
 	if m.spec_ID != nil {
 		fields = append(fields, component.FieldSpecID)
@@ -1862,6 +1902,8 @@ func (m *ComponentMutation) Field(name string) (ent.Value, bool) {
 		return m.UpdatedAt()
 	case component.FieldResourceVersion:
 		return m.ResourceVersion()
+	case component.FieldDescription:
+		return m.Description()
 	case component.FieldSpecID:
 		return m.SpecID()
 	case component.FieldType:
@@ -1919,6 +1961,8 @@ func (m *ComponentMutation) OldField(ctx context.Context, name string) (ent.Valu
 		return m.OldUpdatedAt(ctx)
 	case component.FieldResourceVersion:
 		return m.OldResourceVersion(ctx)
+	case component.FieldDescription:
+		return m.OldDescription(ctx)
 	case component.FieldSpecID:
 		return m.OldSpecID(ctx)
 	case component.FieldType:
@@ -2020,6 +2064,13 @@ func (m *ComponentMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetResourceVersion(v)
+		return nil
+	case component.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
 		return nil
 	case component.FieldSpecID:
 		v, ok := value.(string)
@@ -2162,8 +2213,8 @@ func (m *ComponentMutation) ClearedFields() []string {
 	if m.FieldCleared(component.FieldEnvelope) {
 		fields = append(fields, component.FieldEnvelope)
 	}
-	if m.FieldCleared(component.FieldSpecID) {
-		fields = append(fields, component.FieldSpecID)
+	if m.FieldCleared(component.FieldDescription) {
+		fields = append(fields, component.FieldDescription)
 	}
 	if m.FieldCleared(component.FieldType) {
 		fields = append(fields, component.FieldType)
@@ -2227,8 +2278,8 @@ func (m *ComponentMutation) ClearField(name string) error {
 	case component.FieldEnvelope:
 		m.ClearEnvelope()
 		return nil
-	case component.FieldSpecID:
-		m.ClearSpecID()
+	case component.FieldDescription:
+		m.ClearDescription()
 		return nil
 	case component.FieldType:
 		m.ClearType()
@@ -2306,6 +2357,9 @@ func (m *ComponentMutation) ResetField(name string) error {
 		return nil
 	case component.FieldResourceVersion:
 		m.ResetResourceVersion()
+		return nil
+	case component.FieldDescription:
+		m.ResetDescription()
 		return nil
 	case component.FieldSpecID:
 		m.ResetSpecID()
@@ -2420,6 +2474,7 @@ type ComponentEndpointMutation struct {
 	created_at                *time.Time
 	updated_at                *time.Time
 	resource_version          *string
+	description               *string
 	spec_ID                   *string
 	_Type                     *string
 	_Domain                   *string
@@ -2914,6 +2969,55 @@ func (m *ComponentEndpointMutation) ResetResourceVersion() {
 	m.resource_version = nil
 }
 
+// SetDescription sets the "description" field.
+func (m *ComponentEndpointMutation) SetDescription(s string) {
+	m.description = &s
+}
+
+// Description returns the value of the "description" field in the mutation.
+func (m *ComponentEndpointMutation) Description() (r string, exists bool) {
+	v := m.description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "description" field's value of the ComponentEndpoint entity.
+// If the ComponentEndpoint object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *ComponentEndpointMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "description" field.
+func (m *ComponentEndpointMutation) ClearDescription() {
+	m.description = nil
+	m.clearedFields[componentendpoint.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "description" field was cleared in this mutation.
+func (m *ComponentEndpointMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[componentendpoint.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "description" field.
+func (m *ComponentEndpointMutation) ResetDescription() {
+	m.description = nil
+	delete(m.clearedFields, componentendpoint.FieldDescription)
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (m *ComponentEndpointMutation) SetSpecID(s string) {
 	m.spec_ID = &s
@@ -2945,22 +3049,9 @@ func (m *ComponentEndpointMutation) OldSpecID(ctx context.Context) (v string, er
 	return oldValue.SpecID, nil
 }
 
-// ClearSpecID clears the value of the "spec_ID" field.
-func (m *ComponentEndpointMutation) ClearSpecID() {
-	m.spec_ID = nil
-	m.clearedFields[componentendpoint.FieldSpecID] = struct{}{}
-}
-
-// SpecIDCleared returns if the "spec_ID" field was cleared in this mutation.
-func (m *ComponentEndpointMutation) SpecIDCleared() bool {
-	_, ok := m.clearedFields[componentendpoint.FieldSpecID]
-	return ok
-}
-
 // ResetSpecID resets all changes to the "spec_ID" field.
 func (m *ComponentEndpointMutation) ResetSpecID() {
 	m.spec_ID = nil
-	delete(m.clearedFields, componentendpoint.FieldSpecID)
 }
 
 // SetType sets the "Type" field.
@@ -3959,7 +4050,7 @@ func (m *ComponentEndpointMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *ComponentEndpointMutation) Fields() []string {
-	fields := make([]string, 0, 28)
+	fields := make([]string, 0, 29)
 	if m.uid != nil {
 		fields = append(fields, componentendpoint.FieldUID)
 	}
@@ -3986,6 +4077,9 @@ func (m *ComponentEndpointMutation) Fields() []string {
 	}
 	if m.resource_version != nil {
 		fields = append(fields, componentendpoint.FieldResourceVersion)
+	}
+	if m.description != nil {
+		fields = append(fields, componentendpoint.FieldDescription)
 	}
 	if m.spec_ID != nil {
 		fields = append(fields, componentendpoint.FieldSpecID)
@@ -4070,6 +4164,8 @@ func (m *ComponentEndpointMutation) Field(name string) (ent.Value, bool) {
 		return m.UpdatedAt()
 	case componentendpoint.FieldResourceVersion:
 		return m.ResourceVersion()
+	case componentendpoint.FieldDescription:
+		return m.Description()
 	case componentendpoint.FieldSpecID:
 		return m.SpecID()
 	case componentendpoint.FieldType:
@@ -4135,6 +4231,8 @@ func (m *ComponentEndpointMutation) OldField(ctx context.Context, name string) (
 		return m.OldUpdatedAt(ctx)
 	case componentendpoint.FieldResourceVersion:
 		return m.OldResourceVersion(ctx)
+	case componentendpoint.FieldDescription:
+		return m.OldDescription(ctx)
 	case componentendpoint.FieldSpecID:
 		return m.OldSpecID(ctx)
 	case componentendpoint.FieldType:
@@ -4244,6 +4342,13 @@ func (m *ComponentEndpointMutation) SetField(name string, value ent.Value) error
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetResourceVersion(v)
+		return nil
+	case componentendpoint.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
 		return nil
 	case componentendpoint.FieldSpecID:
 		v, ok := value.(string)
@@ -4414,8 +4519,8 @@ func (m *ComponentEndpointMutation) ClearedFields() []string {
 	if m.FieldCleared(componentendpoint.FieldEnvelope) {
 		fields = append(fields, componentendpoint.FieldEnvelope)
 	}
-	if m.FieldCleared(componentendpoint.FieldSpecID) {
-		fields = append(fields, componentendpoint.FieldSpecID)
+	if m.FieldCleared(componentendpoint.FieldDescription) {
+		fields = append(fields, componentendpoint.FieldDescription)
 	}
 	if m.FieldCleared(componentendpoint.FieldType) {
 		fields = append(fields, componentendpoint.FieldType)
@@ -4491,8 +4596,8 @@ func (m *ComponentEndpointMutation) ClearField(name string) error {
 	case componentendpoint.FieldEnvelope:
 		m.ClearEnvelope()
 		return nil
-	case componentendpoint.FieldSpecID:
-		m.ClearSpecID()
+	case componentendpoint.FieldDescription:
+		m.ClearDescription()
 		return nil
 	case componentendpoint.FieldType:
 		m.ClearType()
@@ -4582,6 +4687,9 @@ func (m *ComponentEndpointMutation) ResetField(name string) error {
 		return nil
 	case componentendpoint.FieldResourceVersion:
 		m.ResetResourceVersion()
+		return nil
+	case componentendpoint.FieldDescription:
+		m.ResetDescription()
 		return nil
 	case componentendpoint.FieldSpecID:
 		m.ResetSpecID()
@@ -4708,6 +4816,7 @@ type EthernetInterfaceMutation struct {
 	created_at         *time.Time
 	updated_at         *time.Time
 	resource_version   *string
+	_Description       *string
 	spec_ID            *string
 	_MACAddress        *string
 	_LastUpdate        *string
@@ -5185,6 +5294,55 @@ func (m *EthernetInterfaceMutation) ResetResourceVersion() {
 	m.resource_version = nil
 }
 
+// SetDescription sets the "Description" field.
+func (m *EthernetInterfaceMutation) SetDescription(s string) {
+	m._Description = &s
+}
+
+// Description returns the value of the "Description" field in the mutation.
+func (m *EthernetInterfaceMutation) Description() (r string, exists bool) {
+	v := m._Description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "Description" field's value of the EthernetInterface entity.
+// If the EthernetInterface object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *EthernetInterfaceMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "Description" field.
+func (m *EthernetInterfaceMutation) ClearDescription() {
+	m._Description = nil
+	m.clearedFields[ethernetinterface.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "Description" field was cleared in this mutation.
+func (m *EthernetInterfaceMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[ethernetinterface.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "Description" field.
+func (m *EthernetInterfaceMutation) ResetDescription() {
+	m._Description = nil
+	delete(m.clearedFields, ethernetinterface.FieldDescription)
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (m *EthernetInterfaceMutation) SetSpecID(s string) {
 	m.spec_ID = &s
@@ -5216,22 +5374,9 @@ func (m *EthernetInterfaceMutation) OldSpecID(ctx context.Context) (v string, er
 	return oldValue.SpecID, nil
 }
 
-// ClearSpecID clears the value of the "spec_ID" field.
-func (m *EthernetInterfaceMutation) ClearSpecID() {
-	m.spec_ID = nil
-	m.clearedFields[ethernetinterface.FieldSpecID] = struct{}{}
-}
-
-// SpecIDCleared returns if the "spec_ID" field was cleared in this mutation.
-func (m *EthernetInterfaceMutation) SpecIDCleared() bool {
-	_, ok := m.clearedFields[ethernetinterface.FieldSpecID]
-	return ok
-}
-
 // ResetSpecID resets all changes to the "spec_ID" field.
 func (m *EthernetInterfaceMutation) ResetSpecID() {
 	m.spec_ID = nil
-	delete(m.clearedFields, ethernetinterface.FieldSpecID)
 }
 
 // SetMACAddress sets the "MACAddress" field.
@@ -5529,7 +5674,7 @@ func (m *EthernetInterfaceMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *EthernetInterfaceMutation) Fields() []string {
-	fields := make([]string, 0, 15)
+	fields := make([]string, 0, 16)
 	if m.uid != nil {
 		fields = append(fields, ethernetinterface.FieldUID)
 	}
@@ -5556,6 +5701,9 @@ func (m *EthernetInterfaceMutation) Fields() []string {
 	}
 	if m.resource_version != nil {
 		fields = append(fields, ethernetinterface.FieldResourceVersion)
+	}
+	if m._Description != nil {
+		fields = append(fields, ethernetinterface.FieldDescription)
 	}
 	if m.spec_ID != nil {
 		fields = append(fields, ethernetinterface.FieldSpecID)
@@ -5601,6 +5749,8 @@ func (m *EthernetInterfaceMutation) Field(name string) (ent.Value, bool) {
 		return m.UpdatedAt()
 	case ethernetinterface.FieldResourceVersion:
 		return m.ResourceVersion()
+	case ethernetinterface.FieldDescription:
+		return m.Description()
 	case ethernetinterface.FieldSpecID:
 		return m.SpecID()
 	case ethernetinterface.FieldMACAddress:
@@ -5640,6 +5790,8 @@ func (m *EthernetInterfaceMutation) OldField(ctx context.Context, name string) (
 		return m.OldUpdatedAt(ctx)
 	case ethernetinterface.FieldResourceVersion:
 		return m.OldResourceVersion(ctx)
+	case ethernetinterface.FieldDescription:
+		return m.OldDescription(ctx)
 	case ethernetinterface.FieldSpecID:
 		return m.OldSpecID(ctx)
 	case ethernetinterface.FieldMACAddress:
@@ -5724,6 +5876,13 @@ func (m *EthernetInterfaceMutation) SetField(name string, value ent.Value) error
 		}
 		m.SetResourceVersion(v)
 		return nil
+	case ethernetinterface.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
+		return nil
 	case ethernetinterface.FieldSpecID:
 		v, ok := value.(string)
 		if !ok {
@@ -5802,8 +5961,8 @@ func (m *EthernetInterfaceMutation) ClearedFields() []string {
 	if m.FieldCleared(ethernetinterface.FieldEnvelope) {
 		fields = append(fields, ethernetinterface.FieldEnvelope)
 	}
-	if m.FieldCleared(ethernetinterface.FieldSpecID) {
-		fields = append(fields, ethernetinterface.FieldSpecID)
+	if m.FieldCleared(ethernetinterface.FieldDescription) {
+		fields = append(fields, ethernetinterface.FieldDescription)
 	}
 	if m.FieldCleared(ethernetinterface.FieldMACAddress) {
 		fields = append(fields, ethernetinterface.FieldMACAddress)
@@ -5840,8 +5999,8 @@ func (m *EthernetInterfaceMutation) ClearField(name string) error {
 	case ethernetinterface.FieldEnvelope:
 		m.ClearEnvelope()
 		return nil
-	case ethernetinterface.FieldSpecID:
-		m.ClearSpecID()
+	case ethernetinterface.FieldDescription:
+		m.ClearDescription()
 		return nil
 	case ethernetinterface.FieldMACAddress:
 		m.ClearMACAddress()
@@ -5892,6 +6051,9 @@ func (m *EthernetInterfaceMutation) ResetField(name string) error {
 		return nil
 	case ethernetinterface.FieldResourceVersion:
 		m.ResetResourceVersion()
+		return nil
+	case ethernetinterface.FieldDescription:
+		m.ResetDescription()
 		return nil
 	case ethernetinterface.FieldSpecID:
 		m.ResetSpecID()
@@ -5979,6 +6141,7 @@ type GroupMutation struct {
 	created_at       *time.Time
 	updated_at       *time.Time
 	resource_version *string
+	description      *string
 	label            *string
 	exclusiveGroup   *string
 	tags             *[]string
@@ -6455,6 +6618,55 @@ func (m *GroupMutation) ResetResourceVersion() {
 	m.resource_version = nil
 }
 
+// SetDescription sets the "description" field.
+func (m *GroupMutation) SetDescription(s string) {
+	m.description = &s
+}
+
+// Description returns the value of the "description" field in the mutation.
+func (m *GroupMutation) Description() (r string, exists bool) {
+	v := m.description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "description" field's value of the Group entity.
+// If the Group object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *GroupMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "description" field.
+func (m *GroupMutation) ClearDescription() {
+	m.description = nil
+	m.clearedFields[group.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "description" field was cleared in this mutation.
+func (m *GroupMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[group.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "description" field.
+func (m *GroupMutation) ResetDescription() {
+	m.description = nil
+	delete(m.clearedFields, group.FieldDescription)
+}
+
 // SetLabel sets the "label" field.
 func (m *GroupMutation) SetLabel(s string) {
 	m.label = &s
@@ -6486,22 +6698,9 @@ func (m *GroupMutation) OldLabel(ctx context.Context) (v string, err error) {
 	return oldValue.Label, nil
 }
 
-// ClearLabel clears the value of the "label" field.
-func (m *GroupMutation) ClearLabel() {
-	m.label = nil
-	m.clearedFields[group.FieldLabel] = struct{}{}
-}
-
-// LabelCleared returns if the "label" field was cleared in this mutation.
-func (m *GroupMutation) LabelCleared() bool {
-	_, ok := m.clearedFields[group.FieldLabel]
-	return ok
-}
-
 // ResetLabel resets all changes to the "label" field.
 func (m *GroupMutation) ResetLabel() {
 	m.label = nil
-	delete(m.clearedFields, group.FieldLabel)
 }
 
 // SetExclusiveGroup sets the "exclusiveGroup" field.
@@ -6717,7 +6916,7 @@ func (m *GroupMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *GroupMutation) Fields() []string {
-	fields := make([]string, 0, 13)
+	fields := make([]string, 0, 14)
 	if m.uid != nil {
 		fields = append(fields, group.FieldUID)
 	}
@@ -6744,6 +6943,9 @@ func (m *GroupMutation) Fields() []string {
 	}
 	if m.resource_version != nil {
 		fields = append(fields, group.FieldResourceVersion)
+	}
+	if m.description != nil {
+		fields = append(fields, group.FieldDescription)
 	}
 	if m.label != nil {
 		fields = append(fields, group.FieldLabel)
@@ -6783,6 +6985,8 @@ func (m *GroupMutation) Field(name string) (ent.Value, bool) {
 		return m.UpdatedAt()
 	case group.FieldResourceVersion:
 		return m.ResourceVersion()
+	case group.FieldDescription:
+		return m.Description()
 	case group.FieldLabel:
 		return m.Label()
 	case group.FieldExclusiveGroup:
@@ -6818,6 +7022,8 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 		return m.OldUpdatedAt(ctx)
 	case group.FieldResourceVersion:
 		return m.OldResourceVersion(ctx)
+	case group.FieldDescription:
+		return m.OldDescription(ctx)
 	case group.FieldLabel:
 		return m.OldLabel(ctx)
 	case group.FieldExclusiveGroup:
@@ -6898,6 +7104,13 @@ func (m *GroupMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetResourceVersion(v)
 		return nil
+	case group.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
+		return nil
 	case group.FieldLabel:
 		v, ok := value.(string)
 		if !ok {
@@ -6962,8 +7175,8 @@ func (m *GroupMutation) ClearedFields() []string {
 	if m.FieldCleared(group.FieldEnvelope) {
 		fields = append(fields, group.FieldEnvelope)
 	}
-	if m.FieldCleared(group.FieldLabel) {
-		fields = append(fields, group.FieldLabel)
+	if m.FieldCleared(group.FieldDescription) {
+		fields = append(fields, group.FieldDescription)
 	}
 	if m.FieldCleared(group.FieldExclusiveGroup) {
 		fields = append(fields, group.FieldExclusiveGroup)
@@ -6994,8 +7207,8 @@ func (m *GroupMutation) ClearField(name string) error {
 	case group.FieldEnvelope:
 		m.ClearEnvelope()
 		return nil
-	case group.FieldLabel:
-		m.ClearLabel()
+	case group.FieldDescription:
+		m.ClearDescription()
 		return nil
 	case group.FieldExclusiveGroup:
 		m.ClearExclusiveGroup()
@@ -7040,6 +7253,9 @@ func (m *GroupMutation) ResetField(name string) error {
 		return nil
 	case group.FieldResourceVersion:
 		m.ResetResourceVersion()
+		return nil
+	case group.FieldDescription:
+		m.ResetDescription()
 		return nil
 	case group.FieldLabel:
 		m.ResetLabel()
@@ -7121,6 +7337,7 @@ type HardwareMutation struct {
 	created_at                                  *time.Time
 	updated_at                                  *time.Time
 	resource_version                            *string
+	description                                 *string
 	spec_ID                                     *string
 	_Type                                       *string
 	_Ordinal                                    *int
@@ -7645,6 +7862,55 @@ func (m *HardwareMutation) ResetResourceVersion() {
 	m.resource_version = nil
 }
 
+// SetDescription sets the "description" field.
+func (m *HardwareMutation) SetDescription(s string) {
+	m.description = &s
+}
+
+// Description returns the value of the "description" field in the mutation.
+func (m *HardwareMutation) Description() (r string, exists bool) {
+	v := m.description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "description" field's value of the Hardware entity.
+// If the Hardware object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *HardwareMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "description" field.
+func (m *HardwareMutation) ClearDescription() {
+	m.description = nil
+	m.clearedFields[hardware.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "description" field was cleared in this mutation.
+func (m *HardwareMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[hardware.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "description" field.
+func (m *HardwareMutation) ResetDescription() {
+	m.description = nil
+	delete(m.clearedFields, hardware.FieldDescription)
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (m *HardwareMutation) SetSpecID(s string) {
 	m.spec_ID = &s
@@ -7676,22 +7942,9 @@ func (m *HardwareMutation) OldSpecID(ctx context.Context) (v string, err error) 
 	return oldValue.SpecID, nil
 }
 
-// ClearSpecID clears the value of the "spec_ID" field.
-func (m *HardwareMutation) ClearSpecID() {
-	m.spec_ID = nil
-	m.clearedFields[hardware.FieldSpecID] = struct{}{}
-}
-
-// SpecIDCleared returns if the "spec_ID" field was cleared in this mutation.
-func (m *HardwareMutation) SpecIDCleared() bool {
-	_, ok := m.clearedFields[hardware.FieldSpecID]
-	return ok
-}
-
 // ResetSpecID resets all changes to the "spec_ID" field.
 func (m *HardwareMutation) ResetSpecID() {
 	m.spec_ID = nil
-	delete(m.clearedFields, hardware.FieldSpecID)
 }
 
 // SetType sets the "Type" field.
@@ -9505,7 +9758,7 @@ func (m *HardwareMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *HardwareMutation) Fields() []string {
-	fields := make([]string, 0, 38)
+	fields := make([]string, 0, 39)
 	if m.uid != nil {
 		fields = append(fields, hardware.FieldUID)
 	}
@@ -9532,6 +9785,9 @@ func (m *HardwareMutation) Fields() []string {
 	}
 	if m.resource_version != nil {
 		fields = append(fields, hardware.FieldResourceVersion)
+	}
+	if m.description != nil {
+		fields = append(fields, hardware.FieldDescription)
 	}
 	if m.spec_ID != nil {
 		fields = append(fields, hardware.FieldSpecID)
@@ -9646,6 +9902,8 @@ func (m *HardwareMutation) Field(name string) (ent.Value, bool) {
 		return m.UpdatedAt()
 	case hardware.FieldResourceVersion:
 		return m.ResourceVersion()
+	case hardware.FieldDescription:
+		return m.Description()
 	case hardware.FieldSpecID:
 		return m.SpecID()
 	case hardware.FieldType:
@@ -9731,6 +9989,8 @@ func (m *HardwareMutation) OldField(ctx context.Context, name string) (ent.Value
 		return m.OldUpdatedAt(ctx)
 	case hardware.FieldResourceVersion:
 		return m.OldResourceVersion(ctx)
+	case hardware.FieldDescription:
+		return m.OldDescription(ctx)
 	case hardware.FieldSpecID:
 		return m.OldSpecID(ctx)
 	case hardware.FieldType:
@@ -9860,6 +10120,13 @@ func (m *HardwareMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetResourceVersion(v)
+		return nil
+	case hardware.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
 		return nil
 	case hardware.FieldSpecID:
 		v, ok := value.(string)
@@ -10115,8 +10382,8 @@ func (m *HardwareMutation) ClearedFields() []string {
 	if m.FieldCleared(hardware.FieldEnvelope) {
 		fields = append(fields, hardware.FieldEnvelope)
 	}
-	if m.FieldCleared(hardware.FieldSpecID) {
-		fields = append(fields, hardware.FieldSpecID)
+	if m.FieldCleared(hardware.FieldDescription) {
+		fields = append(fields, hardware.FieldDescription)
 	}
 	if m.FieldCleared(hardware.FieldType) {
 		fields = append(fields, hardware.FieldType)
@@ -10222,8 +10489,8 @@ func (m *HardwareMutation) ClearField(name string) error {
 	case hardware.FieldEnvelope:
 		m.ClearEnvelope()
 		return nil
-	case hardware.FieldSpecID:
-		m.ClearSpecID()
+	case hardware.FieldDescription:
+		m.ClearDescription()
 		return nil
 	case hardware.FieldType:
 		m.ClearType()
@@ -10343,6 +10610,9 @@ func (m *HardwareMutation) ResetField(name string) error {
 		return nil
 	case hardware.FieldResourceVersion:
 		m.ResetResourceVersion()
+		return nil
+	case hardware.FieldDescription:
+		m.ResetDescription()
 		return nil
 	case hardware.FieldSpecID:
 		m.ResetSpecID()
@@ -10946,6 +11216,7 @@ type RedfishEndpointMutation struct {
 	created_at           *time.Time
 	updated_at           *time.Time
 	resource_version     *string
+	description          *string
 	spec_ID              *string
 	_Type                *string
 	spec_Name            *string
@@ -11434,6 +11705,55 @@ func (m *RedfishEndpointMutation) ResetResourceVersion() {
 	m.resource_version = nil
 }
 
+// SetDescription sets the "description" field.
+func (m *RedfishEndpointMutation) SetDescription(s string) {
+	m.description = &s
+}
+
+// Description returns the value of the "description" field in the mutation.
+func (m *RedfishEndpointMutation) Description() (r string, exists bool) {
+	v := m.description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "description" field's value of the RedfishEndpoint entity.
+// If the RedfishEndpoint object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *RedfishEndpointMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "description" field.
+func (m *RedfishEndpointMutation) ClearDescription() {
+	m.description = nil
+	m.clearedFields[redfishendpoint.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "description" field was cleared in this mutation.
+func (m *RedfishEndpointMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[redfishendpoint.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "description" field.
+func (m *RedfishEndpointMutation) ResetDescription() {
+	m.description = nil
+	delete(m.clearedFields, redfishendpoint.FieldDescription)
+}
+
 // SetSpecID sets the "spec_ID" field.
 func (m *RedfishEndpointMutation) SetSpecID(s string) {
 	m.spec_ID = &s
@@ -11465,22 +11785,9 @@ func (m *RedfishEndpointMutation) OldSpecID(ctx context.Context) (v string, err 
 	return oldValue.SpecID, nil
 }
 
-// ClearSpecID clears the value of the "spec_ID" field.
-func (m *RedfishEndpointMutation) ClearSpecID() {
-	m.spec_ID = nil
-	m.clearedFields[redfishendpoint.FieldSpecID] = struct{}{}
-}
-
-// SpecIDCleared returns if the "spec_ID" field was cleared in this mutation.
-func (m *RedfishEndpointMutation) SpecIDCleared() bool {
-	_, ok := m.clearedFields[redfishendpoint.FieldSpecID]
-	return ok
-}
-
 // ResetSpecID resets all changes to the "spec_ID" field.
 func (m *RedfishEndpointMutation) ResetSpecID() {
 	m.spec_ID = nil
-	delete(m.clearedFields, redfishendpoint.FieldSpecID)
 }
 
 // SetType sets the "Type" field.
@@ -12317,7 +12624,7 @@ func (m *RedfishEndpointMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *RedfishEndpointMutation) Fields() []string {
-	fields := make([]string, 0, 26)
+	fields := make([]string, 0, 27)
 	if m.uid != nil {
 		fields = append(fields, redfishendpoint.FieldUID)
 	}
@@ -12344,6 +12651,9 @@ func (m *RedfishEndpointMutation) Fields() []string {
 	}
 	if m.resource_version != nil {
 		fields = append(fields, redfishendpoint.FieldResourceVersion)
+	}
+	if m.description != nil {
+		fields = append(fields, redfishendpoint.FieldDescription)
 	}
 	if m.spec_ID != nil {
 		fields = append(fields, redfishendpoint.FieldSpecID)
@@ -12422,6 +12732,8 @@ func (m *RedfishEndpointMutation) Field(name string) (ent.Value, bool) {
 		return m.UpdatedAt()
 	case redfishendpoint.FieldResourceVersion:
 		return m.ResourceVersion()
+	case redfishendpoint.FieldDescription:
+		return m.Description()
 	case redfishendpoint.FieldSpecID:
 		return m.SpecID()
 	case redfishendpoint.FieldType:
@@ -12483,6 +12795,8 @@ func (m *RedfishEndpointMutation) OldField(ctx context.Context, name string) (en
 		return m.OldUpdatedAt(ctx)
 	case redfishendpoint.FieldResourceVersion:
 		return m.OldResourceVersion(ctx)
+	case redfishendpoint.FieldDescription:
+		return m.OldDescription(ctx)
 	case redfishendpoint.FieldSpecID:
 		return m.OldSpecID(ctx)
 	case redfishendpoint.FieldType:
@@ -12588,6 +12902,13 @@ func (m *RedfishEndpointMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetResourceVersion(v)
+		return nil
+	case redfishendpoint.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
 		return nil
 	case redfishendpoint.FieldSpecID:
 		v, ok := value.(string)
@@ -12744,8 +13065,8 @@ func (m *RedfishEndpointMutation) ClearedFields() []string {
 	if m.FieldCleared(redfishendpoint.FieldEnvelope) {
 		fields = append(fields, redfishendpoint.FieldEnvelope)
 	}
-	if m.FieldCleared(redfishendpoint.FieldSpecID) {
-		fields = append(fields, redfishendpoint.FieldSpecID)
+	if m.FieldCleared(redfishendpoint.FieldDescription) {
+		fields = append(fields, redfishendpoint.FieldDescription)
 	}
 	if m.FieldCleared(redfishendpoint.FieldType) {
 		fields = append(fields, redfishendpoint.FieldType)
@@ -12815,8 +13136,8 @@ func (m *RedfishEndpointMutation) ClearField(name string) error {
 	case redfishendpoint.FieldEnvelope:
 		m.ClearEnvelope()
 		return nil
-	case redfishendpoint.FieldSpecID:
-		m.ClearSpecID()
+	case redfishendpoint.FieldDescription:
+		m.ClearDescription()
 		return nil
 	case redfishendpoint.FieldType:
 		m.ClearType()
@@ -12900,6 +13221,9 @@ func (m *RedfishEndpointMutation) ResetField(name string) error {
 		return nil
 	case redfishendpoint.FieldResourceVersion:
 		m.ResetResourceVersion()
+		return nil
+	case redfishendpoint.FieldDescription:
+		m.ResetDescription()
 		return nil
 	case redfishendpoint.FieldSpecID:
 		m.ResetSpecID()
@@ -14136,6 +14460,7 @@ type ServiceEndpointMutation struct {
 	created_at           *time.Time
 	updated_at           *time.Time
 	resource_version     *string
+	description          *string
 	_RedfishEndpointID   *string
 	_RedfishType         *string
 	_RedfishSubtype      *string
@@ -14614,6 +14939,55 @@ func (m *ServiceEndpointMutation) ResetResourceVersion() {
 	m.resource_version = nil
 }
 
+// SetDescription sets the "description" field.
+func (m *ServiceEndpointMutation) SetDescription(s string) {
+	m.description = &s
+}
+
+// Description returns the value of the "description" field in the mutation.
+func (m *ServiceEndpointMutation) Description() (r string, exists bool) {
+	v := m.description
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldDescription returns the old "description" field's value of the ServiceEndpoint entity.
+// If the ServiceEndpoint object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *ServiceEndpointMutation) OldDescription(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldDescription is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldDescription requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldDescription: %w", err)
+	}
+	return oldValue.Description, nil
+}
+
+// ClearDescription clears the value of the "description" field.
+func (m *ServiceEndpointMutation) ClearDescription() {
+	m.description = nil
+	m.clearedFields[serviceendpoint.FieldDescription] = struct{}{}
+}
+
+// DescriptionCleared returns if the "description" field was cleared in this mutation.
+func (m *ServiceEndpointMutation) DescriptionCleared() bool {
+	_, ok := m.clearedFields[serviceendpoint.FieldDescription]
+	return ok
+}
+
+// ResetDescription resets all changes to the "description" field.
+func (m *ServiceEndpointMutation) ResetDescription() {
+	m.description = nil
+	delete(m.clearedFields, serviceendpoint.FieldDescription)
+}
+
 // SetRedfishEndpointID sets the "RedfishEndpointID" field.
 func (m *ServiceEndpointMutation) SetRedfishEndpointID(s string) {
 	m._RedfishEndpointID = &s
@@ -15014,7 +15388,7 @@ func (m *ServiceEndpointMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *ServiceEndpointMutation) Fields() []string {
-	fields := make([]string, 0, 17)
+	fields := make([]string, 0, 18)
 	if m.uid != nil {
 		fields = append(fields, serviceendpoint.FieldUID)
 	}
@@ -15041,6 +15415,9 @@ func (m *ServiceEndpointMutation) Fields() []string {
 	}
 	if m.resource_version != nil {
 		fields = append(fields, serviceendpoint.FieldResourceVersion)
+	}
+	if m.description != nil {
+		fields = append(fields, serviceendpoint.FieldDescription)
 	}
 	if m._RedfishEndpointID != nil {
 		fields = append(fields, serviceendpoint.FieldRedfishEndpointID)
@@ -15092,6 +15469,8 @@ func (m *ServiceEndpointMutation) Field(name string) (ent.Value, bool) {
 		return m.UpdatedAt()
 	case serviceendpoint.FieldResourceVersion:
 		return m.ResourceVersion()
+	case serviceendpoint.FieldDescription:
+		return m.Description()
 	case serviceendpoint.FieldRedfishEndpointID:
 		return m.RedfishEndpointID()
 	case serviceendpoint.FieldRedfishType:
@@ -15135,6 +15514,8 @@ func (m *ServiceEndpointMutation) OldField(ctx context.Context, name string) (en
 		return m.OldUpdatedAt(ctx)
 	case serviceendpoint.FieldResourceVersion:
 		return m.OldResourceVersion(ctx)
+	case serviceendpoint.FieldDescription:
+		return m.OldDescription(ctx)
 	case serviceendpoint.FieldRedfishEndpointID:
 		return m.OldRedfishEndpointID(ctx)
 	case serviceendpoint.FieldRedfishType:
@@ -15222,6 +15603,13 @@ func (m *ServiceEndpointMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetResourceVersion(v)
+		return nil
+	case serviceendpoint.FieldDescription:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetDescription(v)
 		return nil
 	case serviceendpoint.FieldRedfishEndpointID:
 		v, ok := value.(string)
@@ -15315,6 +15703,9 @@ func (m *ServiceEndpointMutation) ClearedFields() []string {
 	if m.FieldCleared(serviceendpoint.FieldEnvelope) {
 		fields = append(fields, serviceendpoint.FieldEnvelope)
 	}
+	if m.FieldCleared(serviceendpoint.FieldDescription) {
+		fields = append(fields, serviceendpoint.FieldDescription)
+	}
 	if m.FieldCleared(serviceendpoint.FieldRedfishSubtype) {
 		fields = append(fields, serviceendpoint.FieldRedfishSubtype)
 	}
@@ -15352,6 +15743,9 @@ func (m *ServiceEndpointMutation) ClearField(name string) error {
 		return nil
 	case serviceendpoint.FieldEnvelope:
 		m.ClearEnvelope()
+		return nil
+	case serviceendpoint.FieldDescription:
+		m.ClearDescription()
 		return nil
 	case serviceendpoint.FieldRedfishSubtype:
 		m.ClearRedfishSubtype()
@@ -15405,6 +15799,9 @@ func (m *ServiceEndpointMutation) ResetField(name string) error {
 		return nil
 	case serviceendpoint.FieldResourceVersion:
 		m.ResetResourceVersion()
+		return nil
+	case serviceendpoint.FieldDescription:
+		m.ResetDescription()
 		return nil
 	case serviceendpoint.FieldRedfishEndpointID:
 		m.ResetRedfishEndpointID()
