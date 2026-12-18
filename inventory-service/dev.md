@@ -101,6 +101,26 @@ Use the individual targets to generate one backend. Generation fails if its
 output directory already exists, so remove or move that directory first when
 you want to regenerate it.
 
+### Service-owned overlay
+
+The [overlay](build-parts/overlay) preserves custom files outside the
+replaceable generated project. Generation applies it to each new backend
+before building. To apply it to the checked-in fixture without regenerating:
+
+```bash
+make apply-overlay
+```
+
+Set `OVERLAY_TARGET` to apply it to another generated inventory-service
+project. The overlay is idempotent and refuses to overwrite different
+existing files or follow conflicting symlinks.
+
+The first overlay contains the current service's default and CSM JSON schemas
+and custom schema loader. The loader is not yet wired into server startup and
+the generated `Validate` methods remain stubs; these assets do not yet enable
+JSON-schema validation. Integration and the remaining compatibility sources
+and tests are subsequent migration steps.
+
 By default, `fabrica` is found on `PATH`. To use a local Fabrica checkout,
 set `FABRICA_SRC` to its path. This adds a local Go module replacement and
 sets the generated module's Go version to the checkout's version. The default

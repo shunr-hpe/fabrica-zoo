@@ -13,6 +13,7 @@ MODULE := github.com/openchami/inventory-service
 GROUP := inventory-service.openchami.org
 OUTPUT_sqlite := $(SERVICE_DIR)/build/$(SERVICE)
 OUTPUT_postgres := $(SERVICE_DIR)/build/$(SERVICE)-postgres
+OVERLAY_TARGET ?= $(SERVICE_DIR)/gen/$(SERVICE)
 
 ifneq ($(origin FABRICA_SRC),undefined)
 ifeq ($(strip $(FABRICA_SRC)),)
@@ -37,14 +38,18 @@ help:
 		'  generate           Generate both backends' \
 		'  generate-sqlite    Generate build/inventory-service/' \
 		'  generate-postgres  Generate build/inventory-service-postgres/' \
+		'  apply-overlay      Apply service-owned files to gen/inventory-service/' \
 		'' \
 		'Fabrica is found on PATH unless FABRICA_SRC is set.' \
 		'Set FABRICA to choose a different generator binary.' \
 		'Set FABRICA_MODULE_REPLACE to a relative local replacement.' \
 		'SQLite builds require CGO and a C compiler; Windows enables CGO.'
 
-.PHONY: generate generate-sqlite generate-postgres
+.PHONY: generate generate-sqlite generate-postgres apply-overlay
 generate: generate-sqlite generate-postgres
+
+apply-overlay:
+	@sh '$(SERVICE_DIR)/build-parts/apply-overlay.sh' '$(abspath $(OVERLAY_TARGET))'
 
 define generate_backend
 generate-$(1):
@@ -80,6 +85,7 @@ generate-$(1):
 		fi; \
 		'$(FABRICA)' add resources '$(call hostpath,$(SERVICE_DIR)/structs)'; \
 		'$(FABRICA)' generate; \
+		sh '$(SERVICE_DIR)/build-parts/apply-overlay.sh' "$$$$tmp/$(SERVICE)"; \
 		$(GO) mod tidy; \
 		go_host_os=; \
 		if [ '$(1)' = sqlite ]; then \
